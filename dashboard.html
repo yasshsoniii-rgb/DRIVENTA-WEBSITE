@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVENTA — Database Management</title>
+  <link rel="stylesheet" href="portal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <header class="dash-header">
+    <div>
+      <div class="brand-title" style="font-size: 1.05rem;">DRIVENTA</div>
+      <div id="t-dashTitle" style="font-size: 0.8rem; color: var(--sky-bright);">Database Management</div>
+    </div>
+
+    <div id="lang-bar" class="lang-bar"></div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="/" id="t-backToDrone" class="btn-secondary">View Drone Animation</a>
+      <button id="signout-btn" class="btn-danger" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dash-container">
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div id="t-totalRecords" class="stat-label">Total Records</div>
+        <div id="stat-total" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div id="t-activeRecords" class="stat-label">Active</div>
+        <div id="stat-active" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div id="t-completedRecords" class="stat-label">Completed</div>
+        <div id="stat-completed" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div id="t-totalAmount" class="stat-label">Total Value</div>
+        <div id="stat-amount" class="stat-val">₹0</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <!-- Left: Profile + Record Form -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="panel">
+          <h3 id="t-profileTitle" class="panel-title">Profile &amp; Language</h3>
+          <form id="profile-form" class="form-grid">
+            <div class="field">
+              <label for="prof-name" id="t-fullName">Full Name</label>
+              <input id="prof-name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="prof-phone" id="t-phone">Phone Number</label>
+              <input id="prof-phone" type="tel" />
+            </div>
+            <div class="field">
+              <label for="prof-lang" id="t-preferredLang">Preferred Language</label>
+              <select id="prof-lang"></select>
+            </div>
+            <button id="save-profile-btn" class="btn-secondary" type="submit">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3 id="record-form-title" class="panel-title">Add New Record</h3>
+          <form id="record-form" class="form-grid">
+            <input id="rec-id" type="hidden" />
+            <div class="field">
+              <label for="rec-title" id="t-recTitle">Record Title</label>
+              <input id="rec-title" type="text" required />
+            </div>
+            <div class="field">
+              <label for="rec-category" id="t-recCategory">Category</label>
+              <select id="rec-category">
+                <option value="general">General</option>
+                <option value="delivery">Delivery</option>
+                <option value="inventory">Inventory</option>
+                <option value="finance">Finance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rec-status" id="t-recStatus">Status</label>
+              <select id="rec-status">
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rec-amount" id="t-recAmount">Value (INR)</label>
+              <input id="rec-amount" type="number" step="0.01" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="rec-notes" id="t-recNotes">Notes</label>
+              <textarea id="rec-notes" rows="2"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button id="rec-submit-btn" class="btn-primary" type="submit">Save to Database</button>
+              <button id="rec-cancel-btn" class="btn-secondary" type="button" style="display: none;">Cancel</button>
+            </div>
+          </form>
+          <div id="dash-alert" class="alert" role="alert"></div>
+        </div>
+      </div>
+
+      <!-- Right: Records List -->
+      <div class="panel">
+        <h3 id="t-recordsListTitle" class="panel-title">Your Database Records</h3>
+        <div class="toolbar">
+          <input id="search-input" type="search" />
+          <select id="filter-status">
+            <option value="all">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div id="records-list" class="records-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="supabase-config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

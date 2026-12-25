@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVENTA — Sign In / Create Account</title>
+  <link rel="stylesheet" href="portal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <div id="lang-bar" class="lang-bar" aria-label="Select Language"></div>
+
+    <section class="auth-card">
+      <div class="brand-header">
+        <div class="brand-title">DRIVENTA</div>
+        <p id="t-brandSub" class="brand-sub">Account &amp; Database Portal</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-signin" class="tab-btn is-active" type="button">Sign In</button>
+        <button id="tab-signup" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="form-grid">
+        <div id="signup-fields" class="form-grid" style="display: none;">
+          <div class="field">
+            <label for="full-name" id="t-fullName">Full Name</label>
+            <input id="full-name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="phone" id="t-phone">Phone Number</label>
+            <input id="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="pref-lang" id="t-preferredLang">Preferred Language</label>
+            <select id="pref-lang"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email" id="t-email">Email Address</label>
+          <input id="email" type="email" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="password" id="t-password">Password</label>
+          <input id="password" type="password" required minlength="6" autocomplete="current-password" />
+        </div>
+
+        <button id="submit-btn" class="btn-primary" type="submit">Sign In to Portal</button>
+      </form>
+
+      <div id="auth-alert" class="alert" role="alert"></div>
+    </section>
+
+    <a href="/" id="t-backToDrone" class="footer-link">View Drone Animation</a>
+  </main>
+
+  <script src="supabase-config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

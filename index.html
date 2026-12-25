@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIVENTA — Autonomous Aerial Logistics &amp; Drone Delivery India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#131b2e",
+            "primary-container": "#007bb9",
+            "inverse-on-surface": "#e9f2f8",
+            "outline": "#7dd3fc",
+            "on-surface": "#0f172a",
+            "secondary-container": "#e0f2fe",
+            "secondary": "#0284c7",
+            "surface-dim": "#e0f2fe",
+            "surface-container-highest": "#e0f2fe",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#bee9ff",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e0f2fe",
+            "on-secondary-fixed-variant": "#3f465c",
+            "on-primary-container": "#ffffff",
+            "on-tertiary-fixed": "#001f2a",
+            "surface-tint": "#0284c7",
+            "surface": "#f4faff",
+            "tertiary-container": "#0284c7",
+            "primary-fixed-dim": "#93ccff",
+            "surface-container": "#ffffff",
+            "tertiary": "#0284c7",
+            "primary": "#006194",
+            "surface-container-lowest": "#f8fafc",
+            "on-primary-fixed": "#001d31",
+            "on-background": "#0f172a",
+            "outline-variant": "#bae6fd",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#e0f2fe",
+            "secondary-fixed": "#dae2fd",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#475569",
+            "on-tertiary-container": "#ffffff",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-primary-fixed-variant": "#004b73",
+            "surface-bright": "#f4faff",
+            "tertiary-fixed-dim": "#a1cde3",
+            "inverse-primary": "#93ccff",
+            "primary-fixed": "#004b73",
+            "background": "#f4faff",
+            "inverse-surface": "#0f172a",
+            "on-tertiary-fixed-variant": "#1e4c5f",
+            "surface-variant": "#e0f2fe",
+            "on-secondary-container": "#475569"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-xl": ["Space Grotesk"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-xl": ["52px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+  <!-- Preloader -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-brand">DRIVENTA</div>
+      <div id="loader-percent" class="loader-percent">0%</div>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3.5">
+      <a class="font-headline-md text-headline-md text-on-surface tracking-tight flex items-center gap-2" href="#scroll-stage">
+        <span class="text-primary font-bold text-2xl tracking-wider">DRIVANTA</span>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+        <a class="text-primary font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_home" href="#scroll-stage">Home</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_about" href="#meet-driventa">About Us</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_services" href="#services">Our Services</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_how" href="#how-it-works">How It Works</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_tracking" href="#tracking">Delivery Tracking</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_locations" href="#locations">Service Locations</a>
+        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_contact" href="#contact">Contact Us</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center">
+          <button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:text-primary transition-colors duration-200 active:scale-95" id="langToggleBtn" type="button">
+            <span class="material-symbols-outlined text-primary text-lg">translate</span>
+            <span id="currentLangLabel">English (8)</span>
+            <span class="material-symbols-outlined text-sm">expand_more</span>
+          </button>
+          <div class="hidden absolute right-0 top-12 w-52 rounded-xl bg-surface-container border border-outline-variant shadow-lg p-2 z-50" id="langDropdown">
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-primary bg-surface-container-high" data-lang="en" type="button">English</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="hi" type="button">हिंदी (Hindi)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="mr" type="button">मराठी (Marathi)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="gu" type="button">ગુજરાતી (Gujarati)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="ta" type="button">தமிழ் (Tamil)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="te" type="button">తెలుగు (Telugu)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="kn" type="button">ಕನ್ನಡ (Kannada)</button>
+            <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="bn" type="button">বাংলা (Bengali)</button>
+          </div>
+        </div>
+        <a href="auth.html" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-200">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll Animation Stage -->
+  <section id="scroll-stage" class="scroll-stage">
+    <div class="viewport">
+      <canvas id="drone-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- Remaining Sections from code.html -->
+  <main class="relative z-10 bg-surface">
+    <!-- 2. E-Commerce Integration Section -->
+    <section class="py-20 bg-surface-container-low" id="ecommerce-integration">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="font-label-md text-label-md uppercase text-primary">Seamless Ecosystem</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">
+              Integrated with Major E-Commerce Platforms
+            </h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              DRIVANTA seamlessly connects with leading e-commerce platforms (Amazon, Flipkart, and online retail stores) via secure APIs and automated logistics handoffs. Once your order is packed at the nearest micro-fulfillment center, our system triggers an instant drone dispatch queue.
+            </p>
+            <div class="p-4 rounded-xl bg-surface-container border border-outline-variant text-body-sm text-on-surface-variant italic">
+              * Note: Automated e-commerce API handoffs represent our advanced autonomous logistics vision and rollout architecture across India.
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+              <span class="material-symbols-outlined text-primary text-3xl">api</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Instant API Sync</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Automated order routing directly from merchant carts to skyport dispatch terminals.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+              <span class="material-symbols-outlined text-tertiary text-3xl">warehouse</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Smart Warehouse Handoff</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Robotic conveyor loading ensures precise 3–4 kg payload locking in under 60 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Meet DRIVENTA (Drone Product Showcase) -->
+    <section class="py-20 bg-surface" id="meet-driventa">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="reveal-on-scroll rounded-2xl bg-surface-container border border-outline-variant shadow-sm overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 p-6 lg:p-10 bg-surface-container-lowest">
+              <img alt="DRIVENTA Autonomous Delivery Drone" class="w-full h-auto rounded-xl object-cover shadow-md border border-outline-variant" src="frames/ezgif-frame-110.jpg" />
+            </div>
+            <div class="lg:col-span-6 p-8 lg:p-12 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md uppercase">
+                <span class="material-symbols-outlined text-base">precision_manufacturing</span>
+                <span>Flagship UAV</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">Meet DRIVENTA</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Engineered in India for high-density urban corridors, DRIVANTA combines whisper-quiet propulsion with autonomous obstacle avoidance for reliable 30-minute aerial logistics.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary text-2xl shrink-0">scale</span>
+                  <div>
+                    <p class="font-label-lg text-label-lg text-on-surface">3–4 kg Max Payload</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Verified Lifting Capacity</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
+                  <span class="material-symbols-outlined text-tertiary text-2xl shrink-0">timer</span>
+                  <div>
+                    <p class="font-label-lg text-label-lg text-on-surface">30-Min Urban Corridor</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Point-to-Point Dispatch</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary text-2xl shrink-0">eco</span>
+                  <div>
+                    <p class="font-label-lg text-label-lg text-on-surface">0g CO₂ Propulsion</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Swappable Battery Packs</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
+                  <span class="material-symbols-outlined text-tertiary text-2xl shrink-0">verified_user</span>
+                  <div>
+                    <p class="font-label-lg text-label-lg text-on-surface">DGCA-Aligned Safety</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Triple-Redundant Avionics</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How It Works (5-Step Visual Journey) -->
+    <section class="py-20 bg-surface-container-low" id="how-it-works">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-label-md text-label-md uppercase text-primary">How It Works</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">
+            5-Step Visual Journey to Your Doorstep
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">shopping_cart</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">01</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Customer Order</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Customer places an eligible order on an integrated e-commerce store.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">inventory</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">02</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Warehouse Packing</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Order reaches the fulfillment warehouse and is securely packed for drone transit.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">radar</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">03</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Skyport Request</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVANTA receives an eligible delivery request and assigns an autonomous UAV.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">flight_takeoff</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">04</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Autonomous Flight</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVANTA autonomous drone takes flight along pre-approved aerial corridors.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">home</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">05</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Doorstep Drop-off</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Customer receives the parcel safely at their doorstep via winch release.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Drone Fleet Dashboard -->
+    <section class="py-20 bg-surface" id="fleet-dashboard">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-label-md text-label-md uppercase text-primary">Live Operations</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Drone Fleet Dashboard</h2>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+            Real-time telemetry and network metrics across active Indian skyports and autonomous corridors.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-label-sm text-label-sm uppercase">Total Delivery Requests</span>
+              <span class="material-symbols-outlined text-primary">inventory</span>
+            </div>
+            <p class="font-headline-lg text-headline-lg text-on-surface">1,482</p>
+            <p class="font-body-sm text-body-sm text-tertiary">+18% vs yesterday</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-label-sm text-label-sm uppercase">Available Drones</span>
+              <span class="material-symbols-outlined text-tertiary">flight</span>
+            </div>
+            <p class="font-headline-lg text-headline-lg text-tertiary">342</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Ready for immediate dispatch</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-label-sm text-label-sm uppercase">Completed Deliveries</span>
+              <span class="material-symbols-outlined text-primary">check_circle</span>
+            </div>
+            <p class="font-headline-lg text-headline-lg text-on-surface">1,290</p>
+            <p class="font-body-sm text-body-sm text-tertiary">99.4% success rate</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-label-sm text-label-sm uppercase">Pending Deliveries</span>
+              <span class="material-symbols-outlined text-primary">pending_actions</span>
+            </div>
+            <p class="font-headline-lg text-headline-lg text-on-surface">192</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">En route / queued</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Active Drone Assignment Status</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                  <th class="py-3 px-4">Tracking ID</th>
+                  <th class="py-3 px-4">Corridor</th>
+                  <th class="py-3 px-4">Payload</th>
+                  <th class="py-3 px-4">Battery</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody class="font-body-sm text-body-sm text-on-surface">
+                <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low">
+                  <td class="py-3 px-4 font-semibold text-primary">DRV-IND-101</td>
+                  <td class="py-3 px-4">Indore (Vijay Nagar)</td>
+                  <td class="py-3 px-4">2.4 kg</td>
+                  <td class="py-3 px-4">88%</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm">In Flight</span></td>
+                </tr>
+                <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low">
+                  <td class="py-3 px-4 font-semibold text-primary">DRV-BOM-204</td>
+                  <td class="py-3 px-4">Mumbai (BKC Hub)</td>
+                  <td class="py-3 px-4">3.8 kg</td>
+                  <td class="py-3 px-4">74%</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm">En Route</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-3 px-4 font-semibold text-primary">DRV-DEL-312</td>
+                  <td class="py-3 px-4">New Delhi (Connaught)</td>
+                  <td class="py-3 px-4">1.2 kg</td>
+                  <td class="py-3 px-4">95%</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm">Dispatched</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services (INR Pricing) -->
+    <section class="py-20 bg-surface-container-low" id="services">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-label-md text-label-md uppercase text-primary">Our Services</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">
+              Transparent Aerial Delivery Plans
+            </h2>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+            Flat-rate Indian Rupee (₹) pricing with no surge fees. 3–4 kg maximum payload capacity.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
+            <div class="space-y-3">
+              <span class="material-symbols-outlined text-primary text-3xl">package_2</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Express Parcel Delivery</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Point-to-point urban parcel dispatch within 30 minutes (up to 4 kg max).</p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
+              <span class="font-headline-md text-headline-md text-primary">₹149</span>
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">3–4 kg Max</span>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-tertiary transition-colors">
+            <div class="space-y-3">
+              <span class="material-symbols-outlined text-tertiary text-3xl">medical_services</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Medical &amp; Emergency Supplies</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Temperature-controlled blood, vaccines, and critical diagnostics (up to 4 kg).</p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
+              <span class="font-headline-md text-headline-md text-tertiary">₹199</span>
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Priority Air</span>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
+            <div class="space-y-3">
+              <span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">E-Commerce &amp; Local Business</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">High-frequency D2C and hyperlocal retail fulfillment (up to 3–4 kg).</p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
+              <span class="font-headline-md text-headline-md text-primary">₹99</span>
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Per Order</span>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
+            <div class="space-y-3">
+              <span class="material-symbols-outlined text-primary text-3xl">description</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Document &amp; Urgent Courier</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Tamper-proof sealed envelopes for legal and corporate transit (up to 3 kg).</p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
+              <span class="font-headline-md text-headline-md text-primary">₹79</span>
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Lightweight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Tracking & Address Management System -->
+    <section class="py-20 bg-surface" id="tracking">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+          <div>
+            <span class="font-label-md text-label-md uppercase text-tertiary">Live Telemetry &amp; Address System</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">
+              Delivery Tracking &amp; India-Wide PIN Lookup
+            </h2>
+          </div>
+          <button class="px-4 py-2.5 rounded-lg bg-surface-container border border-outline text-primary font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-high transition-colors flex items-center gap-2 self-start shadow-sm" id="openAdminModalBtn" type="button">
+            <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+            <span>Admin Network Manager</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Track Shipment</h3>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Demo IDs: DRV-IND-101, DRV-BOM-204</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="trackingIdInput" placeholder="Enter Tracking ID (e.g. DRV-IND-101)" type="text" />
+                <button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:shadow-sm transition-all duration-200 active:scale-95" id="trackBtn" type="button">Track</button>
+              </div>
+              <div class="hidden p-4 rounded-lg bg-surface-container-high border border-outline-variant text-body-sm font-body-sm text-on-surface" id="trackingResultBox"></div>
+              <div class="pt-4 border-t border-outline-variant space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-md text-label-md uppercase text-on-surface-variant">Parcel Status Timeline (Demo Data)</span>
+                  <span class="font-label-sm text-label-sm text-primary">Est. Arrival: 10:58 AM</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
+                    <p class="font-label-sm text-label-sm text-primary">1. Dispatched</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:35 AM</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
+                    <p class="font-label-sm text-label-sm text-primary">2. Airborne</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:38 AM</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-primary/10 border border-primary">
+                    <p class="font-label-sm text-label-sm text-primary font-semibold">3. En Route</p>
+                    <p class="font-body-sm text-body-sm text-on-surface">6.8 km • 115 m</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant opacity-70">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant">4. Drop-Off</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">ETA 10:58 AM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">India-Wide Address &amp; PIN Availability</h3>
+                <span class="px-3 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-md text-label-md uppercase inline-flex items-center gap-1.5" id="availabilityBadge">Available Now</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="pinSearchInput" maxlength="6" placeholder="6-Digit Indian PIN (e.g. 452001)" type="text" />
+                <button class="px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline text-primary font-label-lg text-label-lg hover:border-primary hover:bg-primary hover:text-on-primary transition-colors" id="pinCheckBtn" type="button">Check PIN</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">State / Union Territory (28 States + 8 UTs)</label>
+                  <select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="stateSelect"></select>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">District</label>
+                  <select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="districtSelect"></select>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">City</label>
+                  <select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="citySelect"></select>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Area / Locality</label>
+                  <select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="areaSelect"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Live Flight Telemetry (Demo)</span>
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface" id="telemetryDroneId">UAV-DRV-04 • Indore Corridor</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md uppercase inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
+                  In Flight
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-4">
+                <div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+                  <p class="font-label-sm text-label-sm text-on-surface-variant">Battery</p>
+                  <p class="font-headline-sm text-headline-sm text-tertiary mt-1" id="telemetryBattery">88%</p>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+                  <p class="font-label-sm text-label-sm text-on-surface-variant">Altitude</p>
+                  <p class="font-headline-sm text-headline-sm text-on-surface mt-1" id="telemetryAlt">115 m</p>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+                  <p class="font-label-sm text-label-sm text-on-surface-variant">ETA</p>
+                  <p class="font-headline-sm text-headline-sm text-primary mt-1" id="telemetryEta">12 min</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Route Coverage Map</h3>
+                <span class="font-label-sm text-label-sm text-tertiary">Active Corridor (Demo)</span>
+              </div>
+              <div class="relative h-56 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-sky-100 flex flex-col items-center justify-center text-center p-4">
+                  <span class="material-symbols-outlined text-primary text-4xl mb-2">map</span>
+                  <p class="font-headline-sm text-headline-sm text-on-surface">Live GPS Drone Delivery Route Map</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Secure corridor connection active for PIN <strong class="text-primary" id="mapPinDisplay">452010</strong></p>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-white/90 backdrop-blur-sm border border-outline-variant flex items-center justify-between z-10">
+                  <span class="font-body-sm text-body-sm text-on-surface">Selected PIN: <strong class="text-primary">452010</strong></span>
+                  <span class="font-label-sm text-label-sm text-tertiary">14.2 km Aerial Path</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Locations -->
+    <section class="py-20 bg-surface-container-low" id="locations">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="mb-10">
+          <span class="font-label-md text-label-md uppercase text-primary">Network Rollout</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">
+            Service Locations Across India
+          </h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+            Note: The cities listed below are proposed launch locations. Not all cities are currently operational.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-8 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-primary">Phase 1 – Proposed Launch Cities</h3>
+              <span class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-sm text-label-sm uppercase">Priority Corridors</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-body-sm text-body-sm text-on-surface-variant">
+              <div><strong class="text-on-surface">Madhya Pradesh:</strong> Indore, Ujjain, Bhopal, Jabalpur</div>
+              <div><strong class="text-on-surface">Delhi NCR:</strong> New Delhi, Gurugram, Noida, Ghaziabad, Faridabad</div>
+              <div><strong class="text-on-surface">Maharashtra:</strong> Mumbai, Pune, Nagpur</div>
+              <div><strong class="text-on-surface">Karnataka:</strong> Bengaluru, Mysuru</div>
+              <div><strong class="text-on-surface">Telangana:</strong> Hyderabad</div>
+              <div><strong class="text-on-surface">Gujarat:</strong> Ahmedabad, Surat</div>
+              <div><strong class="text-on-surface">Rajasthan:</strong> Jaipur, Udaipur</div>
+              <div><strong class="text-on-surface">Uttar Pradesh:</strong> Lucknow, Kanpur, Noida</div>
+              <div><strong class="text-on-surface">Tamil Nadu:</strong> Chennai, Coimbatore</div>
+              <div><strong class="text-on-surface">West Bengal:</strong> Kolkata</div>
+              <div><strong class="text-on-surface">Kerala:</strong> Kochi</div>
+              <div><strong class="text-on-surface">Punjab:</strong> Chandigarh, Ludhiana</div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-6">
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+              <h3 class="font-headline-sm text-headline-sm text-tertiary">Phase 2 – Future Expansion</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Tier-2 &amp; Tier-3 industrial corridors, Himalayan medical supply routes, and coastal port-to-ship logistics.
+              </p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Sample Hubs</h3>
+                <span class="font-label-sm text-label-sm uppercase text-primary">Demo Data</span>
+              </div>
+              <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+                <li>• Vijay Nagar Skyport, Indore – 452010</li>
+                <li>• MP Nagar Zone II, Bhopal – 462011</li>
+                <li>• BKC Helipad Hub, Mumbai – 400051</li>
+                <li>• Connaught Place, New Delhi – 110001</li>
+                <li>• Koramangala 4th Block, Bengaluru – 560034</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Intelligence Advisory Strip -->
+    <section class="py-16 bg-surface" id="weather-intelligence">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="mb-10">
+          <span class="font-label-md text-label-md uppercase text-primary">Flight Safety Protocols</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Weather Intelligence</h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automated meteorological monitoring ensures safe 3–4 kg payload operations across all corridors.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">rainy</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Heavy Rainfall</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Light drizzle is supported; heavy downpours trigger automatic holding at the nearest Skyport.</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">air</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Strong Winds</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Gusts exceeding 45 km/h automatically reroute or reschedule flights to protect payload stability.</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+            <span class="material-symbols-outlined text-tertiary text-3xl">thunderstorm</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Thunderstorms</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Active lightning cells pause all departures until the DGCA-aligned corridor clears.</p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-3">
+            <span class="material-symbols-outlined text-tertiary text-3xl">foggy</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Poor Visibility</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Dense fog below 500m visibility shifts dispatch to precision-instrument windows with updated ETA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="py-20 bg-surface-container-low" id="faq">
+      <div class="max-w-4xl mx-auto px-8">
+        <div class="text-center mb-12">
+          <span class="font-label-md text-label-md uppercase text-primary">Support &amp; Guidelines</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Frequently Asked Questions</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+            <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
+              <span class="font-headline-sm text-headline-sm text-on-surface">How does DRIVANTA integrate with e-commerce platforms?</span>
+              <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">DRIVANTA connects via secure APIs to major online retail stores and merchants, automatically receiving dispatch orders once items are packed for last-mile flight.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+            <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
+              <span class="font-headline-sm text-headline-sm text-on-surface">What is the maximum parcel weight limit?</span>
+              <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">All DRIVANTA UAVs are calibrated for a 3–4 kg maximum payload capacity to ensure optimal battery range and 30-minute delivery speed.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+            <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
+              <span class="font-headline-sm text-headline-sm text-on-surface">How much are the delivery charges?</span>
+              <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">Flat-rate pricing ranges from ₹79 for Document &amp; Urgent Courier, ₹99 for E-Commerce, ₹149 for Express Parcel, and ₹199 for Medical &amp; Emergency Supplies.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+            <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
+              <span class="font-headline-sm text-headline-sm text-on-surface">How can I track my parcel in real time?</span>
+              <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">Enter your Tracking ID (such as demo ID DRV-IND-101) in the Delivery Tracking section to view live altitude, battery, and estimated arrival.</p>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+            <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
+              <span class="font-headline-sm text-headline-sm text-on-surface">What happens if there is bad weather?</span>
+              <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">Our Weather Intelligence system monitors rainfall, wind gusts, thunderstorms, and visibility. If conditions exceed safe thresholds, flights are safely held at a Skyport.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA -->
+    <section class="py-24 bg-surface text-center">
+      <div class="max-w-4xl mx-auto px-8 space-y-6">
+        <span class="font-label-md text-label-md uppercase text-primary">Join The Aerial Revolution</span>
+        <h2 class="font-headline-xl text-headline-xl text-on-surface">
+          THE NEXT GENERATION OF DELIVERY STARTS HERE.
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          Experience zero-emission autonomous drone logistics tailored for modern e-commerce and rapid fulfillment across India.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <a class="px-8 py-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" href="#meet-driventa">
+            Explore DRIVANTA
+          </a>
+          <a class="px-8 py-4 rounded-lg bg-surface-container border border-outline text-primary font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-high hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" href="#contact">
+            Partner With DRIVANTA
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Us -->
+    <section class="py-20 bg-surface-container-low" id="contact">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="font-label-md text-label-md uppercase text-primary">Contact Us</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">
+              Partner With DRIVANTA
+            </h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Enterprise supply chain inquiries, e-commerce API integration, or customer support.
+            </p>
+            <div class="pt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">mail</span> support@drivanta.in</p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">call</span> +91 1800-313-DRIVANTA</p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">location_on</span> Bengaluru &amp; Indore Operations HQ, India</p>
+            </div>
+          </div>
+          <form class="lg:col-span-7 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4" id="contactForm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="contactName" placeholder="Full Name" required type="text" />
+              <input class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="contactEmail" placeholder="Work Email" required type="email" />
+            </div>
+            <input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="contactPhone" placeholder="10-Digit Mobile Number" required type="tel" />
+            <textarea class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="contactMsg" placeholder="Tell us about your delivery requirements..." required rows="4"></textarea>
+            <button class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" type="submit">
+              Send Message
+            </button>
+            <p class="hidden font-body-sm text-body-sm text-tertiary" id="contactStatus"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-surface-container-low border-t border-outline-variant docked full-width bottom">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-12 gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline-sm text-headline-sm text-on-surface">DRIVANTA</span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 DRIVANTA Aerial Logistics Pvt. Ltd. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Network Manager Modal -->
+  <div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="adminModal">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container border border-outline-variant shadow-xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">Admin Network Manager</h3>
+        <button class="text-on-surface-variant hover:text-primary" id="closeAdminModalBtn" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <label class="block font-label-md text-label-md text-on-surface-variant">Add / Update Serviceable City &amp; PIN</label>
+        <input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm" id="adminStateInput" placeholder="State / UT (e.g. Madhya Pradesh)" type="text" />
+        <input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm" id="adminCityInput" placeholder="City Name (e.g. Ujjain)" type="text" />
+        <input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm" id="adminPinInput" maxlength="6" placeholder="6-Digit PIN Code (e.g. 456001)" type="text" />
+        <select class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm" id="adminStatusInput">
+          <option value="Available Now">Available Now</option>
+          <option value="Coming Soon">Coming Soon</option>
+          <option value="Not Available">Not Available</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed" id="adminSaveBtn" type="button">Save Network Update</button>
+      </div>
+      <p class="hidden font-body-sm text-body-sm text-tertiary" id="adminFeedback"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const navTranslations = {
+      en: { label: "English (8)", nav_home: "Home", nav_about: "About Us", nav_services: "Our Services", nav_how: "How It Works", nav_tracking: "Delivery Tracking", nav_locations: "Service Locations", nav_contact: "Contact Us" },
+      hi: { label: "हिंदी", nav_home: "होम", nav_about: "हमारे बारे में", nav_services: "हमारी सेवाएं", nav_how: "यह कैसे काम करता है", nav_tracking: "डिलीवरी ट्रैकिंग", nav_locations: "सेवा स्थान", nav_contact: "संपर्क करें" },
+      mr: { label: "मराठी", nav_home: "मुख्यपृष्ठ", nav_about: "आमच्याबद्दल", nav_services: "आमच्या सेवा", nav_how: "हे कसे कार्य करते", nav_tracking: "डिलिव्हरी ट्रॅकिंग", nav_locations: "सेवा ठिकाणे", nav_contact: "संपर्क साधा" },
+      gu: { label: "ગુજરાતી", nav_home: "હોમ", nav_about: "અમારા વિશે", nav_services: "અમારી સેવાઓ", nav_how: "તે કેવી રીતે કામ કરે છે", nav_tracking: "ડિલિવરી ટ્રેકિંગ", nav_locations: "સેવા સ્થાનો", nav_contact: "સંપર્ક કરો" },
+      ta: { label: "தமிழ்", nav_home: "முகப்பு", nav_about: "எங்களை பற்றி", nav_services: "சேவைகள்", nav_how: "எப்படி இயங்குகிறது", nav_tracking: "டெலிவரி கண்காணிப்பு", nav_locations: "சேவை இடங்கள்", nav_contact: "தொடர்பு கொள்ள" },
+      te: { label: "తెలుగు", nav_home: "హోమ్", nav_about: "మా గురించి", nav_services: "మా సేవలు", nav_how: "ఇది ఎలా పనిచేస్తుంది", nav_tracking: "డెలివరీ ట్రాకింగ్", nav_locations: "సేవా ప్రాంతాలు", nav_contact: "సంప్రదించండి" },
+      kn: { label: "ಕನ್ನಡ", nav_home: "ಮುಖಪುಟ", nav_about: "ನಮ್ಮ ಬಗ್ಗೆ", nav_services: "ನಮ್ಮ ಸೇವೆಗಳು", nav_how: "ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", nav_tracking: "ಡೆಲಿವರಿ ಟ್ರ್ಯಾಕಿಂಗ್", nav_locations: "ಸೇವಾ ಸ್ಥಳಗಳು", nav_contact: "ಸಂಪರ್ಕಿಸಿ" },
+      bn: { label: "বাংলা", nav_home: "হোম", nav_about: "আমাদের সম্পর্কে", nav_services: "আমাদের পরিষেবা", nav_how: "কীভাবে কাজ করে", nav_tracking: "ডেলিভারি ট্র্যাকিং", nav_locations: "পরিষেবা স্থান", nav_contact: "যোগাযোগ করুন" }
+    };
+
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const langDropdown = document.getElementById("langDropdown");
+    const currentLangLabel = document.getElementById("currentLangLabel");
+
+    langToggleBtn.addEventListener("click", () => langDropdown.classList.toggle("hidden"));
+    document.querySelectorAll(".lang-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.getAttribute("data-lang");
+        const dict = navTranslations[lang];
+        if (!dict) return;
+        currentLangLabel.textContent = dict.label;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        langDropdown.classList.add("hidden");
+      });
+    });
+
+    const indiaStatesUTs = [
+      "Madhya Pradesh", "Maharashtra", "Karnataka", "Delhi (NCT)", "Telangana", "Gujarat",
+      "Rajasthan", "Uttar Pradesh", "Tamil Nadu", "West Bengal", "Kerala", "Punjab",
+      "Haryana", "Odisha", "Bihar", "Chhattisgarh", "Jharkhand", "Assam",
+      "Andhra Pradesh", "Arunachal Pradesh", "Goa", "Himachal Pradesh", "Manipur",
+      "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura", "Uttarakhand",
+      "Andaman and Nicobar Islands (UT)", "Chandigarh (UT)", "Dadra and Nagar Haveli and Daman and Diu (UT)",
+      "Jammu and Kashmir (UT)", "Ladakh (UT)", "Lakshadweep (UT)", "Puducherry (UT)"
+    ];
+
+    const stateData = {
+      "Madhya Pradesh": { district: "Indore", city: "Indore", area: "Vijay Nagar", pin: "452010", status: "Available Now" },
+      "Maharashtra": { district: "Mumbai Suburban", city: "Mumbai", area: "Bandra Kurla Complex", pin: "400051", status: "Available Now" },
+      "Karnataka": { district: "Bengaluru Urban", city: "Bengaluru", area: "Koramangala", pin: "560034", status: "Available Now" },
+      "Delhi (NCT)": { district: "New Delhi", city: "New Delhi", area: "Connaught Place", pin: "110001", status: "Available Now" },
+      "Telangana": { district: "Hyderabad", city: "Hyderabad", area: "HITEC City", pin: "500081", status: "Coming Soon" }
+    };
+
+    const stateSelect = document.getElementById("stateSelect");
+    const districtSelect = document.getElementById("districtSelect");
+    const citySelect = document.getElementById("citySelect");
+    const areaSelect = document.getElementById("areaSelect");
+    const availabilityBadge = document.getElementById("availabilityBadge");
+    const mapPinDisplay = document.getElementById("mapPinDisplay");
+
+    indiaStatesUTs.forEach((st) => {
+      const opt = document.createElement("option");
+      opt.value = st;
+      opt.textContent = st;
+      stateSelect.appendChild(opt);
+    });
+
+    function updateCascade(st) {
+      const info = stateData[st] || { district: `${st.split(" ")[0]} Central`, city: `${st.split(" ")[0]} Hub`, area: "Sector 1", pin: "400001", status: "Coming Soon" };
+      districtSelect.innerHTML = `<option>${info.district}</option>`;
+      citySelect.innerHTML = `<option>${info.city}</option>`;
+      areaSelect.innerHTML = `<option>${info.area} (${info.pin})</option>`;
+      mapPinDisplay.textContent = info.pin;
+      availabilityBadge.textContent = info.status;
+    }
+
+    stateSelect.addEventListener("change", (e) => updateCascade(e.target.value));
+    updateCascade(indiaStatesUTs[0]);
+
+    document.getElementById("trackBtn").addEventListener("click", () => {
+      const id = document.getElementById("trackingIdInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackingResultBox");
+      box.classList.remove("hidden");
+      if (id === "DRV-IND-101" || id === "DRV-BOM-204") {
+        box.innerHTML = `<strong class="text-primary">${id}</strong> — Status: <span class="text-tertiary">In Flight</span> • Altitude: 115m • ETA: 12 mins (Demo Data)`;
+      } else {
+        box.innerHTML = `No active flight found for <strong>${id || "empty ID"}</strong>. Try demo IDs: <span class="text-primary">DRV-IND-101</span> or <span class="text-primary">DRV-BOM-204</span>.`;
+      }
+    });
+
+    document.getElementById("pinCheckBtn").addEventListener("click", () => {
+      const pin = document.getElementById("pinSearchInput").value.trim();
+      if (/^\d{6}$/.test(pin)) {
+        mapPinDisplay.textContent = pin;
+        availabilityBadge.textContent =
+          pin.startsWith("45") || pin.startsWith("40") || pin.startsWith("11") || pin.startsWith("56")
+            ? "Available Now"
+            : "Coming Soon";
+      }
+    });
+
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdminModalBtn").addEventListener("click", () => adminModal.classList.remove("hidden"));
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
+    document.getElementById("adminSaveBtn").addEventListener("click", () => {
+      const st = document.getElementById("adminStateInput").value.trim() || "Madhya Pradesh";
+      const ct = document.getElementById("adminCityInput").value.trim() || "Ujjain";
+      const pin = document.getElementById("adminPinInput").value.trim() || "456001";
+      const status = document.getElementById("adminStatusInput").value;
+      stateData[st] = { district: ct, city: ct, area: "Admin Added Hub", pin, status };
+      const fb = document.getElementById("adminFeedback");
+      fb.textContent = `Updated ${ct}, ${st} (PIN ${pin}) → ${status}`;
+      fb.classList.remove("hidden");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("contactStatus");
+      status.textContent = "Thank you! Our DRIVANTA operations team will contact you within 24 hours.";
+      status.classList.remove("hidden");
+      e.target.reset();
+    });
+
+    const revealEls = document.querySelectorAll(".reveal-on-scroll");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>
