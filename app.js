@@ -297,7 +297,7 @@
   function tick() {
     if (!isReady) {
       const actualPercent = (loadedCount / TOTAL_FRAMES) * 100;
-      const maxStep = 0.75; // Smooth ~2.2s minimum load cadence even when cached
+      const maxStep = 2.8; // Snappy ~0.6s load cadence while keeping smooth 0-100% count
       if (displayedPercent < actualPercent) {
         displayedPercent = Math.min(actualPercent, displayedPercent + maxStep);
       }
