@@ -847,6 +847,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
   <script src="app.js"></script>
   <script>
     const navTranslations = {
@@ -959,12 +961,40 @@
       fb.classList.remove("hidden");
     });
 
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
+    const sbClient =
+      window.supabase && window.DRIVENTA_SUPABASE
+        ? window.supabase.createClient(window.DRIVENTA_SUPABASE.url, window.DRIVENTA_SUPABASE.publishableKey)
+        : null;
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.target;
       const status = document.getElementById("contactStatus");
-      status.textContent = "Thank you! Our DRIVENTA operations team will contact you within 24 hours.";
-      status.classList.remove("hidden");
-      e.target.reset();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const full_name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+      const message = document.getElementById("contactMsg").value.trim();
+
+      status.classList.remove("hidden", "text-error", "text-tertiary");
+      submitBtn.disabled = true;
+
+      try {
+        if (!sbClient) throw new Error("Supabase client not initialized.");
+        const { error } = await sbClient
+          .from("contact_inquiries")
+          .insert({ full_name, email, phone, message, source_page: "index.html" });
+        if (error) throw error;
+
+        status.textContent = "Thank you! Your inquiry has been saved. Our DRIVENTA operations team will contact you within 24 hours.";
+        status.classList.add("text-tertiary");
+        form.reset();
+      } catch (err) {
+        status.textContent = err.message || "Could not submit inquiry. Please try again.";
+        status.classList.add("text-error");
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     const revealEls = document.querySelectorAll(".reveal-on-scroll");
