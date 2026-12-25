@@ -20,6 +20,8 @@
   let loadedCount = 0;
   let displayedPercent = 0;
   let isReady = false;
+  const loadStartTime = performance.now();
+  const MIN_LOADER_MS = 1600;
 
   let targetFrameFloat = 0;
   let currentFrameFloat = 0;
@@ -297,7 +299,7 @@
   function tick() {
     if (!isReady) {
       const actualPercent = (loadedCount / TOTAL_FRAMES) * 100;
-      const maxStep = 2.8; // Snappy ~0.6s load cadence while keeping smooth 0-100% count
+      const maxStep = 2.5;
       if (displayedPercent < actualPercent) {
         displayedPercent = Math.min(actualPercent, displayedPercent + maxStep);
       }
@@ -306,7 +308,8 @@
       loaderBar.style.width = `${shown}%`;
       loaderPercent.textContent = `${shown}%`;
 
-      if (loadedCount >= TOTAL_FRAMES && shown >= 100) {
+      const elapsed = performance.now() - loadStartTime;
+      if (loadedCount >= TOTAL_FRAMES && shown >= 100 && elapsed >= MIN_LOADER_MS) {
         window.scrollTo(0, 0);
         targetFrameFloat = 0;
         currentFrameFloat = 0;
