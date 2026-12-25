@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/frames/(.*)\\.jpg",
+      "source": "/frames/:path*",
       "headers": [
         {
           "key": "Cache-Control",
