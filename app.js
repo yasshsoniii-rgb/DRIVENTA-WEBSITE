@@ -75,31 +75,22 @@
       in vec2 v_uv;
       out vec4 outColor;
 
-      uniform sampler2D u_texA;
-      uniform sampler2D u_texB;
-      uniform float u_blend;
+      uniform sampler2D u_tex;
       uniform vec2 u_texelSize;
 
-      vec3 sampleBlended(vec2 uv) {
-        vec3 a = texture(u_texA, uv).rgb;
-        if (u_blend <= 0.005) return a;
-        vec3 b = texture(u_texB, uv).rgb;
-        return mix(a, b, u_blend);
-      }
-
       void main() {
-        vec3 c = sampleBlended(v_uv);
+        vec3 c = texture(u_tex, v_uv).rgb;
 
-        vec3 n = sampleBlended(v_uv + vec2(0.0, -u_texelSize.y));
-        vec3 s = sampleBlended(v_uv + vec2(0.0,  u_texelSize.y));
-        vec3 e = sampleBlended(v_uv + vec2( u_texelSize.x, 0.0));
-        vec3 w = sampleBlended(v_uv + vec2(-u_texelSize.x, 0.0));
+        vec3 n = texture(u_tex, v_uv + vec2(0.0, -u_texelSize.y)).rgb;
+        vec3 s = texture(u_tex, v_uv + vec2(0.0,  u_texelSize.y)).rgb;
+        vec3 e = texture(u_tex, v_uv + vec2( u_texelSize.x, 0.0)).rgb;
+        vec3 w = texture(u_tex, v_uv + vec2(-u_texelSize.x, 0.0)).rgb;
 
         vec3 blur = (n + s + e + w) * 0.25;
         vec3 detail = c - blur;
 
         float edgeStrength = clamp(length(detail) * 14.0, 0.0, 1.0);
-        vec3 sharpened = c + detail * (0.55 * edgeStrength);
+        vec3 sharpened = c + detail * (0.75 * edgeStrength);
 
         sharpened = clamp(sharpened, 0.0, 1.0);
         sharpened = mix(sharpened, sharpened * sharpened * (3.0 - 2.0 * sharpened), 0.14);
@@ -151,30 +142,20 @@
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
     const uScale = gl.getUniformLocation(program, "u_scale");
-    const uTexA = gl.getUniformLocation(program, "u_texA");
-    const uTexB = gl.getUniformLocation(program, "u_texB");
-    const uBlend = gl.getUniformLocation(program, "u_blend");
+    const uTex = gl.getUniformLocation(program, "u_tex");
     const uTexelSize = gl.getUniformLocation(program, "u_texelSize");
 
-    gl.uniform1i(uTexA, 0);
-    gl.uniform1i(uTexB, 1);
+    gl.uniform1i(uTex, 0);
 
-    // Only 2 reusable GPU textures (~16MB VRAM total) so Android never runs out of memory or lags
-    function makeTex() {
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      return tex;
-    }
+    // Single reusable GPU texture (~8MB VRAM) with crisp nearest-integer frame snapping (zero ghosting/blur)
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-    const texA = makeTex();
-    const texB = makeTex();
-    let uploadedA = -1;
-    let uploadedB = -1;
-    let lastBlend = -1;
+    let uploadedIdx = -1;
 
     return {
       resize(w, h) {
@@ -189,50 +170,27 @@
         }
         gl.uniform2f(uScale, sx, sy);
         gl.uniform2f(uTexelSize, 1.0 / 1920, 1.0 / 1080);
-        lastBlend = -1;
+        uploadedIdx = -1;
       },
       render(frameFloat, force = false) {
         if (gl.isContextLost()) return;
 
-        const targetA = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(frameFloat)));
-        const targetB = Math.min(TOTAL_FRAMES - 1, targetA + 1);
-        const idxA = findNearestImgIndex(targetA);
-        if (idxA === -1) return;
-        const idxB = findNearestImgIndex(targetB);
-        const blend = idxA === idxB || idxB === -1 ? 0.0 : frameFloat - targetA;
+        const target = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameFloat)));
+        const idx = findNearestImgIndex(target);
+        if (idx === -1) return;
 
-        if (!force && idxA === uploadedA && idxB === uploadedB && Math.abs(blend - lastBlend) < 0.006) {
+        if (!force && idx === uploadedIdx) {
           return;
         }
 
-        if (idxA !== uploadedA) {
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, texA);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[idxA]);
-          uploadedA = idxA;
-        } else {
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, texA);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        if (idx !== uploadedIdx) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[idx]);
+          uploadedIdx = idx;
         }
 
-        if (idxB !== -1 && idxB !== idxA) {
-          if (idxB !== uploadedB) {
-            gl.activeTexture(gl.TEXTURE1);
-            gl.bindTexture(gl.TEXTURE_2D, texB);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[idxB]);
-            uploadedB = idxB;
-          } else {
-            gl.activeTexture(gl.TEXTURE1);
-            gl.bindTexture(gl.TEXTURE_2D, texB);
-          }
-        } else {
-          gl.activeTexture(gl.TEXTURE1);
-          gl.bindTexture(gl.TEXTURE_2D, texA);
-        }
-
-        gl.uniform1f(uBlend, blend);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
-        lastBlend = blend;
       },
     };
   }
@@ -339,9 +297,9 @@
 
     const progress = getScrollProgress();
     targetFrameFloat = progress * (TOTAL_FRAMES - 1);
-    currentFrameFloat += (targetFrameFloat - currentFrameFloat) * (isMobile ? 0.22 : 0.14);
+    currentFrameFloat += (targetFrameFloat - currentFrameFloat) * (isMobile ? 0.38 : 0.32);
 
-    if (Math.abs(targetFrameFloat - currentFrameFloat) < 0.005) {
+    if (Math.abs(targetFrameFloat - currentFrameFloat) < 0.08) {
       currentFrameFloat = targetFrameFloat;
     }
 
