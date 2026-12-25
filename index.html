@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>DRIVENTA — Autonomous Aerial Logistics &amp; Drone Delivery India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -929,10 +930,25 @@
       const id = document.getElementById("trackingIdInput").value.trim().toUpperCase();
       const box = document.getElementById("trackingResultBox");
       box.classList.remove("hidden");
+      box.textContent = "";
+
+      const strong = document.createElement("strong");
       if (id === "DRV-IND-101" || id === "DRV-BOM-204") {
-        box.innerHTML = `<strong class="text-primary">${id}</strong> — Status: <span class="text-tertiary">In Flight</span> • Altitude: 115m • ETA: 12 mins (Demo Data)`;
+        strong.className = "text-primary";
+        strong.textContent = id;
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "text-tertiary";
+        statusSpan.textContent = "In Flight";
+        box.append(strong, " — Status: ", statusSpan, " • Altitude: 115m • ETA: 12 mins (Demo Data)");
       } else {
-        box.innerHTML = `No active flight found for <strong>${id || "empty ID"}</strong>. Try demo IDs: <span class="text-primary">DRV-IND-101</span> or <span class="text-primary">DRV-BOM-204</span>.`;
+        strong.textContent = id || "empty ID";
+        const d1 = document.createElement("span");
+        d1.className = "text-primary";
+        d1.textContent = "DRV-IND-101";
+        const d2 = document.createElement("span");
+        d2.className = "text-primary";
+        d2.textContent = "DRV-BOM-204";
+        box.append("No active flight found for ", strong, ". Try demo IDs: ", d1, " or ", d2, ".");
       }
     });
 
