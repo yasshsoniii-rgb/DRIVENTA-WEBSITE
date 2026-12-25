@@ -3,6 +3,11 @@
   const FRAME_PATH = (index) =>
     `frames/ezgif-frame-${String(index).padStart(3, "0")}.jpg`;
 
+  const isMobile =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    ) || window.innerWidth < 768;
+
   const canvas = document.getElementById("drone-canvas");
   const stage = document.getElementById("scroll-stage");
   const loaderEl = document.getElementById("loader");
@@ -35,6 +40,21 @@
 
   let renderer = null;
 
+  function findNearestImgIndex(index) {
+    if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
+      return index;
+    }
+    for (let off = 1; off < TOTAL_FRAMES; off++) {
+      if (index - off >= 0 && images[index - off]?.complete && images[index - off].naturalWidth > 0) {
+        return index - off;
+      }
+      if (index + off < TOTAL_FRAMES && images[index + off]?.complete && images[index + off].naturalWidth > 0) {
+        return index + off;
+      }
+    }
+    return -1;
+  }
+
   function initWebGL() {
     if (!gl) return null;
 
@@ -51,7 +71,7 @@
     `;
 
     const fsSource = `#version 300 es
-      precision highp float;
+      precision mediump float;
       in vec2 v_uv;
       out vec4 outColor;
 
@@ -139,47 +159,21 @@
     gl.uniform1i(uTexA, 0);
     gl.uniform1i(uTexB, 1);
 
-    const textures = new Array(TOTAL_FRAMES).fill(null);
-
-    function createTexFromImage(img) {
+    // Only 2 reusable GPU textures (~16MB VRAM total) so Android never runs out of memory or lags
+    function makeTex() {
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       return tex;
     }
 
-    function getTexture(index) {
-      if (textures[index]) return textures[index];
-      const img = images[index];
-      if (img && img.complete && img.naturalWidth > 0) {
-        textures[index] = createTexFromImage(img);
-        return textures[index];
-      }
-      return null;
-    }
-
-    function findNearestTex(index) {
-      const direct = getTexture(index);
-      if (direct) return direct;
-      for (let off = 1; off < TOTAL_FRAMES; off++) {
-        if (index - off >= 0) {
-          const t = getTexture(index - off);
-          if (t) return t;
-        }
-        if (index + off < TOTAL_FRAMES) {
-          const t = getTexture(index + off);
-          if (t) return t;
-        }
-      }
-      return null;
-    }
-
-    let lastIdxA = -1;
-    let lastIdxB = -1;
+    const texA = makeTex();
+    const texB = makeTex();
+    let uploadedA = -1;
+    let uploadedB = -1;
     let lastBlend = -1;
 
     return {
@@ -195,31 +189,49 @@
         }
         gl.uniform2f(uScale, sx, sy);
         gl.uniform2f(uTexelSize, 1.0 / 1920, 1.0 / 1080);
-        lastIdxA = -1;
+        lastBlend = -1;
       },
       render(frameFloat, force = false) {
-        const idxA = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(frameFloat)));
-        const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
-        const blend = frameFloat - idxA;
+        if (gl.isContextLost()) return;
 
-        if (!force && idxA === lastIdxA && idxB === lastIdxB && Math.abs(blend - lastBlend) < 0.004) {
+        const targetA = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(frameFloat)));
+        const targetB = Math.min(TOTAL_FRAMES - 1, targetA + 1);
+        const idxA = findNearestImgIndex(targetA);
+        if (idxA === -1) return;
+        const idxB = findNearestImgIndex(targetB);
+        const blend = idxA === idxB || idxB === -1 ? 0.0 : frameFloat - targetA;
+
+        if (!force && idxA === uploadedA && idxB === uploadedB && Math.abs(blend - lastBlend) < 0.006) {
           return;
         }
 
-        const texA = findNearestTex(idxA);
-        if (!texA) return;
-        const texB = findNearestTex(idxB) || texA;
+        if (idxA !== uploadedA) {
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texA);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[idxA]);
+          uploadedA = idxA;
+        } else {
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texA);
+        }
 
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, texA);
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, texB);
+        if (idxB !== -1 && idxB !== idxA) {
+          if (idxB !== uploadedB) {
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, texB);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[idxB]);
+            uploadedB = idxB;
+          } else {
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, texB);
+          }
+        } else {
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, texA);
+        }
 
-        gl.uniform1f(uBlend, texA === texB ? 0.0 : blend);
+        gl.uniform1f(uBlend, blend);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-        lastIdxA = idxA;
-        lastIdxB = idxB;
         lastBlend = blend;
       },
     };
@@ -229,32 +241,18 @@
     const ctx = canvas.getContext("2d", { alpha: false });
     let lastIdx = -1;
 
-    function findNearestImg(index) {
-      if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
-        return images[index];
-      }
-      for (let off = 1; off < TOTAL_FRAMES; off++) {
-        if (index - off >= 0 && images[index - off]?.complete && images[index - off].naturalWidth > 0) {
-          return images[index - off];
-        }
-        if (index + off < TOTAL_FRAMES && images[index + off]?.complete && images[index + off].naturalWidth > 0) {
-          return images[index + off];
-        }
-      }
-      return null;
-    }
-
     return {
       resize() {
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
+        ctx.imageSmoothingQuality = isMobile ? "medium" : "high";
         lastIdx = -1;
       },
       render(frameFloat, force = false) {
-        const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameFloat)));
+        const target = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameFloat)));
+        const idx = findNearestImgIndex(target);
+        if (idx === -1) return;
         if (!force && idx === lastIdx) return;
-        const img = findNearestImg(idx);
-        if (!img) return;
+        const img = images[idx];
 
         const w = canvas.width;
         const h = canvas.height;
@@ -277,14 +275,27 @@
     };
   }
 
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const w = Math.floor(window.innerWidth * dpr);
-    const h = Math.floor(window.innerHeight * dpr);
+  let lastViewW = 0;
+  let lastViewH = 0;
+
+  function resizeCanvas(force = false) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Ignore tiny mobile URL-bar height shifts to prevent scroll jitter on Android
+    if (!force && isMobile && vw === lastViewW && Math.abs(vh - lastViewH) < 120) {
+      return;
+    }
+    lastViewW = vw;
+    lastViewH = vh;
+
+    const maxDpr = isMobile ? 1.5 : 2.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const w = Math.floor(vw * dpr);
+    const h = Math.floor(vh * dpr);
     canvas.width = w;
     canvas.height = h;
-    canvas.style.width = `${window.innerWidth}px`;
-    canvas.style.height = `${window.innerHeight}px`;
+    canvas.style.width = `${vw}px`;
+    canvas.style.height = `${vh}px`;
     renderer.resize(w, h);
     renderer.render(currentFrameFloat, true);
   }
@@ -328,7 +339,7 @@
 
     const progress = getScrollProgress();
     targetFrameFloat = progress * (TOTAL_FRAMES - 1);
-    currentFrameFloat += (targetFrameFloat - currentFrameFloat) * 0.14;
+    currentFrameFloat += (targetFrameFloat - currentFrameFloat) * (isMobile ? 0.22 : 0.14);
 
     if (Math.abs(targetFrameFloat - currentFrameFloat) < 0.005) {
       currentFrameFloat = targetFrameFloat;
@@ -338,27 +349,47 @@
     requestAnimationFrame(tick);
   }
 
+  // Batched preloading so Android network stack doesn't choke on 219 simultaneous requests
   function preloadFrames() {
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
+    const concurrency = isMobile ? 10 : 24;
+    let nextIndex = 0;
+
+    function loadNext() {
+      if (nextIndex >= TOTAL_FRAMES) return;
+      const i = nextIndex++;
       const img = new Image();
       img.decoding = "async";
       img.src = FRAME_PATH(i + 1);
-      img.onload = img.onerror = () => {
-        loadedCount++;
+      images[i] = img;
 
+      const done = () => {
+        loadedCount++;
         if (i === 0 && img.naturalWidth > 0) {
           imgAspect = img.naturalWidth / img.naturalHeight;
-          resizeCanvas();
+          resizeCanvas(true);
           renderer.render(0, true);
         }
+        loadNext();
       };
-      images[i] = img;
+
+      img.onload = done;
+      img.onerror = done;
+    }
+
+    for (let c = 0; c < concurrency; c++) {
+      loadNext();
     }
   }
 
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    renderer = init2DFallback();
+    resizeCanvas(true);
+  });
+
   renderer = initWebGL() || init2DFallback();
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
+  window.addEventListener("resize", () => resizeCanvas(false));
+  resizeCanvas(true);
   preloadFrames();
   requestAnimationFrame(tick);
 })();
