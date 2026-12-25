@@ -117,25 +117,25 @@
 
   <!-- Fixed Top Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-outline-variant">
-    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-3.5 gap-8">
-      <a class="font-headline-md text-headline-md text-on-surface tracking-tight flex items-center gap-2 shrink-0" href="#scroll-stage">
-        <span class="text-primary font-bold text-2xl tracking-wider">DRIVENTA</span>
+    <div class="flex flex-wrap lg:flex-nowrap justify-between items-center w-full max-w-7xl mx-auto px-3 py-2.5 lg:px-8 lg:py-3.5 gap-y-2 lg:gap-8">
+      <a class="order-1 font-headline-md text-headline-md text-on-surface tracking-tight flex items-center gap-2 shrink-0" href="#scroll-stage">
+        <span class="text-primary font-bold text-lg lg:text-2xl tracking-wider">DRIVENTA</span>
       </a>
-      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 ml-8">
-        <a class="text-primary font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_home" href="#scroll-stage">Home</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_about" href="#meet-driventa">About Us</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_services" href="#services">Our Services</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_how" href="#how-it-works">How It Works</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_tracking" href="#tracking">Delivery Tracking</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_locations" href="#locations">Service Locations</a>
-        <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" data-i18n="nav_contact" href="#contact">Contact Us</a>
+      <nav aria-label="Primary Navigation" class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-3.5 lg:gap-7 lg:ml-8 overflow-x-auto whitespace-nowrap pt-1.5 lg:pt-0 border-t border-outline-variant/50 lg:border-0" style="scrollbar-width: none;">
+        <a class="text-primary font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_home" href="#scroll-stage">Home</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_about" href="#meet-driventa">About Us</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_services" href="#services">Our Services</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_how" href="#how-it-works">How It Works</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_tracking" href="#tracking">Delivery Tracking</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_locations" href="#locations">Service Locations</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_contact" href="#contact">Contact Us</a>
       </nav>
-      <div class="flex items-center gap-3">
+      <div class="order-2 lg:order-3 flex items-center gap-2 lg:gap-3 shrink-0">
         <div class="relative flex items-center">
-          <button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:text-primary transition-colors duration-200 active:scale-95" id="langToggleBtn" type="button">
-            <span class="material-symbols-outlined text-primary text-lg">translate</span>
+          <button class="flex items-center gap-1.5 lg:gap-2 px-2 py-1.5 lg:px-3 lg:py-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 active:scale-95" id="langToggleBtn" type="button">
+            <span class="material-symbols-outlined text-primary text-sm lg:text-lg">translate</span>
             <span id="currentLangLabel">English (8)</span>
-            <span class="material-symbols-outlined text-sm">expand_more</span>
+            <span class="material-symbols-outlined text-xs lg:text-sm">expand_more</span>
           </button>
           <div class="hidden absolute right-0 top-12 w-52 rounded-xl bg-surface-container border border-outline-variant shadow-lg p-2 z-50" id="langDropdown">
             <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-primary bg-surface-container-high" data-lang="en" type="button">English</button>
@@ -148,7 +148,7 @@
             <button class="lang-opt w-full text-left px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high" data-lang="bn" type="button">বাংলা (Bengali)</button>
           </div>
         </div>
-        <a href="auth.html" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-200">
+        <a href="auth.html" class="px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-lg bg-primary text-on-primary font-semibold text-[11px] lg:text-label-lg hover:bg-primary-fixed transition-colors duration-200">
           Sign In
         </a>
       </div>
