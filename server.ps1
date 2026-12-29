@@ -8,7 +8,7 @@ $prefix = "http://localhost:$Port/"
 $listener.Prefixes.Add($prefix)
 $listener.Start()
 
-Write-Host "DRIVENTA Scroll Animation server running at $prefix"
+Write-Host "DRIVAYU Scroll Animation server running at $prefix"
 Write-Host "Serving directory: $Root"
 
 $mimeTypes = @{
