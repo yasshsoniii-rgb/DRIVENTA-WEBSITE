@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>DRIVENTA — Autonomous Aerial Logistics &amp; Drone Delivery India</title>
+  <title>DRIVAYU — Autonomous Aerial Logistics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -108,7 +108,7 @@
   <!-- Preloader -->
   <div id="loader" class="loader" aria-live="polite">
     <div class="loader-inner">
-      <div class="loader-brand">DRIVENTA</div>
+      <div class="loader-brand">DRIVAYU</div>
       <div id="loader-percent" class="loader-percent">0%</div>
       <div class="loader-track">
         <div id="loader-bar" class="loader-fill"></div>
@@ -117,23 +117,23 @@
   </div>
 
   <!-- Fixed Top Navigation Bar -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-outline-variant">
-    <div class="flex flex-wrap lg:flex-nowrap justify-between items-center w-full max-w-7xl mx-auto px-3 py-2.5 lg:px-8 lg:py-3.5 gap-y-2 lg:gap-8">
-      <a class="order-1 font-headline-md text-headline-md text-on-surface tracking-tight flex items-center gap-2 shrink-0" href="#scroll-stage">
-        <span class="text-primary font-bold text-lg lg:text-2xl tracking-wider">DRIVENTA</span>
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex flex-wrap lg:flex-nowrap justify-between items-center w-full max-w-7xl mx-auto px-3 py-2 lg:px-8 lg:py-3.5 gap-y-1.5 lg:gap-8">
+      <a class="order-1 font-headline-md text-headline-md text-on-surface tracking-tight flex items-center gap-1.5 shrink-0" href="#scroll-stage">
+        <span class="text-primary font-bold text-base sm:text-lg lg:text-2xl tracking-wider">DRIVAYU</span>
       </a>
-      <nav aria-label="Primary Navigation" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 min-w-0 flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 lg:gap-4 xl:gap-6 lg:ml-4 pt-1.5 lg:pt-0 border-t border-outline-variant/50 lg:border-0">
+      <nav aria-label="Primary Navigation" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 min-w-0 flex flex-nowrap items-center justify-start gap-3 lg:gap-4 xl:gap-6 lg:ml-4 overflow-x-auto whitespace-nowrap pt-1 lg:pt-0 border-t border-outline-variant/50 lg:border-0" style="scrollbar-width: none; -webkit-overflow-scrolling: touch;">
         <a class="text-primary font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_home" href="#scroll-stage">Home</a>
-        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_about" href="#meet-driventa">About Us</a>
+        <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_about" href="#meet-drivayu">About Us</a>
         <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_services" href="#services">Our Services</a>
         <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_how" href="#how-it-works">How It Works</a>
         <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_tracking" href="#tracking">Delivery Tracking</a>
         <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_locations" href="#locations">Service Locations</a>
         <a class="text-on-surface-variant font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 shrink-0" data-i18n="nav_contact" href="#contact">Contact Us</a>
       </nav>
-      <div class="order-2 lg:order-3 flex items-center gap-2 lg:gap-3 shrink-0">
+      <div class="order-2 lg:order-3 flex items-center gap-1.5 lg:gap-3 shrink-0">
         <div class="relative flex items-center">
-          <button class="flex items-center gap-1.5 lg:gap-2 px-2 py-1.5 lg:px-3 lg:py-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 active:scale-95" id="langToggleBtn" type="button">
+          <button class="flex items-center gap-1 lg:gap-2 px-2 py-1 lg:px-3 lg:py-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-semibold text-[11px] lg:text-label-lg hover:text-primary transition-colors duration-200 active:scale-95" id="langToggleBtn" type="button">
             <span class="material-symbols-outlined text-primary text-sm lg:text-lg">translate</span>
             <span id="currentLangLabel">English (8)</span>
             <span class="material-symbols-outlined text-xs lg:text-sm">expand_more</span>
@@ -160,29 +160,29 @@
   <section id="scroll-stage" class="scroll-stage">
     <div class="viewport">
       <canvas id="drone-canvas"></canvas>
-      <div id="hero-overlay" class="hero-overlay absolute inset-0 z-20 flex flex-col items-center justify-end pb-6 sm:pb-14 px-4 sm:px-8 pointer-events-none bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent">
-        <div class="max-w-3xl mx-auto text-center space-y-4 pointer-events-auto">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-outline-variant shadow-sm">
+      <div id="hero-overlay" class="hero-overlay relative flex-1 md:flex-none md:absolute md:inset-0 z-20 flex flex-col items-center justify-center md:justify-end py-5 md:py-0 md:pb-14 px-4 sm:px-8 pointer-events-none bg-gradient-to-b from-transparent via-slate-900/65 to-slate-950 md:bg-gradient-to-t md:from-slate-950/65 md:via-slate-950/20 md:to-transparent">
+        <div class="max-w-3xl mx-auto text-center space-y-3 md:space-y-4 pointer-events-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-outline-variant shadow-sm">
             <span class="w-2 h-2 rounded-full bg-tertiary pulse-dot"></span>
-            <span class="font-label-sm sm:font-label-md uppercase text-primary font-semibold tracking-wide">Concept Platform • Autonomous Aerial Logistics India</span>
+            <span class="text-[11px] sm:font-label-md uppercase text-primary font-semibold tracking-wide">Autonomous Aerial Logistics • Beyond Roads. Beyond Limits.</span>
           </div>
-          <h1 class="font-headline-lg-mobile sm:font-headline-xl text-white drop-shadow-md leading-tight">
-            THE FUTURE OF URBAN DELIVERY IS IN THE AIR.
+          <h1 class="text-2xl sm:font-headline-xl text-white font-bold drop-shadow-md leading-tight">
+            Smarter Deliveries. Aerial Innovation.
           </h1>
-          <p class="font-body-sm sm:font-body-lg text-slate-100 max-w-2xl mx-auto drop-shadow">
-            An India-focused autonomous drone delivery concept engineered for 3–4 kg zero-emission urban corridors. Scroll to pilot the 3D flight sequence.
+          <p class="text-sm sm:font-body-lg text-slate-100 max-w-2xl mx-auto drop-shadow">
+            An India-focused autonomous aerial logistics concept engineered for fast, zero-emission 3–4 kg urban parcel delivery. Scroll to pilot the 3D flight sequence.
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a href="#meet-driventa" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed transition-all duration-200 shadow-md flex items-center gap-2">
-              <span>Explore Concept</span>
-              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+            <a href="#services" class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg bg-primary text-on-primary text-xs sm:font-label-lg font-semibold hover:bg-primary-fixed transition-all duration-200 shadow-md flex items-center gap-2">
+              <span>Explore Our Services</span>
+              <span class="material-symbols-outlined text-base sm:text-lg">arrow_forward</span>
             </a>
-            <a href="#tracking" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-white/95 text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-200 shadow-md flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary text-lg">radar</span>
+            <a href="#tracking" class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg bg-white/95 text-on-surface border border-outline-variant text-xs sm:font-label-lg font-semibold hover:bg-surface-container-high transition-all duration-200 shadow-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-base sm:text-lg">radar</span>
               <span>Try Demo Tracker</span>
             </a>
           </div>
-          <div class="pt-2 flex items-center justify-center gap-2 text-xs text-white/85 tracking-widest uppercase">
+          <div class="pt-1 flex items-center justify-center gap-2 text-[11px] sm:text-xs text-white/85 tracking-widest uppercase">
             <span class="material-symbols-outlined text-base animate-bounce">keyboard_double_arrow_down</span>
             <span>Scroll to pilot drone</span>
           </div>
@@ -203,7 +203,7 @@
               Integrated with Major E-Commerce Platforms
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
-              DRIVENTA seamlessly connects with leading e-commerce platforms (Amazon, Flipkart, and online retail stores) via secure APIs and automated logistics handoffs. Once your order is packed at the nearest micro-fulfillment center, our system triggers an instant drone dispatch queue.
+              DRIVAYU seamlessly connects with leading e-commerce platforms (Amazon, Flipkart, and online retail stores) via secure APIs and automated logistics handoffs. Once your order is packed at the nearest micro-fulfillment center, our system triggers an instant drone dispatch queue.
             </p>
             <div class="p-4 rounded-xl bg-surface-container border border-outline-variant text-body-sm text-on-surface-variant italic">
               * Note: Automated e-commerce API handoffs represent our advanced autonomous logistics vision and rollout architecture across India.
@@ -225,22 +225,22 @@
       </div>
     </section>
 
-    <!-- 4. Meet DRIVENTA (Drone Product Showcase) -->
-    <section class="py-20 bg-surface" id="meet-driventa">
+    <!-- 4. Meet DRIVAYU (Drone Product Showcase) -->
+    <section class="py-20 bg-surface" id="meet-drivayu">
       <div class="max-w-7xl mx-auto px-8">
         <div class="reveal-on-scroll rounded-2xl bg-surface-container border border-outline-variant shadow-sm overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="lg:col-span-6 p-6 lg:p-10 bg-surface-container-lowest">
-              <img alt="DRIVENTA Autonomous Delivery Drone" class="w-full h-auto rounded-xl object-cover shadow-md border border-outline-variant" src="frames/ezgif-frame-110.jpg" />
+              <img alt="DRIVAYU Autonomous Delivery Drone" class="w-full h-auto rounded-xl object-cover shadow-md border border-outline-variant" src="frames/ezgif-frame-110.jpg" />
             </div>
             <div class="lg:col-span-6 p-8 lg:p-12 space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md uppercase">
                 <span class="material-symbols-outlined text-base">precision_manufacturing</span>
                 <span>Concept UAV</span>
               </div>
-              <h2 class="font-headline-lg text-headline-lg text-on-surface">Meet DRIVENTA</h2>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">Meet DRIVAYU</h2>
               <p class="font-body-md text-body-md text-on-surface-variant">
-                Conceptualized for India's high-density urban corridors, the DRIVENTA UAV architecture pairs low-noise propulsion with autonomous obstacle avoidance for targeted 30-minute aerial logistics.
+                Conceptualized for India's high-density urban corridors, the DRIVAYU UAV architecture pairs low-noise propulsion with autonomous obstacle avoidance for targeted 30-minute aerial logistics.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
@@ -322,7 +322,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">03</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Skyport Request</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVENTA assigns an available UAV and verifies weather &amp; corridor.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVAYU assigns an available UAV and verifies weather &amp; corridor.</p>
             </div>
           </button>
           <button type="button" data-step="3" class="step-card text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
@@ -866,11 +866,11 @@
         <div class="space-y-4">
           <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
             <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4" type="button">
-              <span class="font-headline-sm text-headline-sm text-on-surface">How does DRIVENTA integrate with e-commerce platforms?</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface">How does DRIVAYU integrate with e-commerce platforms?</span>
               <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-6">
-              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">DRIVENTA connects via secure APIs to major online retail stores and merchants, automatically receiving dispatch orders once items are packed for last-mile flight.</p>
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">DRIVAYU connects via secure APIs to major online retail stores and merchants, automatically receiving dispatch orders once items are packed for last-mile flight.</p>
             </div>
           </div>
           <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
@@ -879,7 +879,7 @@
               <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-6">
-              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">All DRIVENTA UAVs are calibrated for a 3–4 kg maximum payload capacity to ensure optimal battery range and 30-minute delivery speed.</p>
+              <p class="pb-4 font-body-sm text-body-sm text-on-surface-variant">All DRIVAYU UAVs are calibrated for a 3–4 kg maximum payload capacity to ensure optimal battery range and 30-minute delivery speed.</p>
             </div>
           </div>
           <div class="faq-item rounded-xl bg-surface-container border border-outline-variant shadow-sm">
@@ -924,11 +924,11 @@
           Experience zero-emission autonomous drone logistics tailored for modern e-commerce and rapid fulfillment across India.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-          <a class="px-8 py-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" href="#meet-driventa">
-            Explore DRIVENTA
+          <a class="px-8 py-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" href="#meet-drivayu">
+            Explore DRIVAYU
           </a>
           <a class="px-8 py-4 rounded-lg bg-surface-container border border-outline text-primary font-label-lg text-label-lg hover:border-primary hover:bg-surface-container-high hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 active:scale-95 shadow-sm" href="#contact">
-            Partner With DRIVENTA
+            Partner With DRIVAYU
           </a>
         </div>
       </div>
@@ -941,14 +941,14 @@
           <div class="lg:col-span-5 space-y-4">
             <span class="font-label-md text-label-md uppercase text-primary">Contact Us</span>
             <h2 class="font-headline-lg text-headline-lg text-on-surface">
-              Partner With DRIVENTA
+              Partner With DRIVAYU
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
               Enterprise supply chain inquiries, e-commerce API integration, or customer support.
             </p>
             <div class="pt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
-              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">mail</span> support@driventa.in</p>
-              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">call</span> +91 1800-313-DRIVENTA</p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">mail</span> support@drivayu.in</p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">call</span> +91 1800-313-DRIVAYU</p>
               <p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">location_on</span> Bengaluru &amp; Indore Operations HQ, India</p>
             </div>
           </div>
@@ -971,11 +971,12 @@
 
   <!-- Footer -->
   <footer class="relative z-10 bg-surface-container-low border-t border-outline-variant docked full-width bottom">
-    <div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-12 gap-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12 gap-4 sm:gap-6">
       <div class="flex flex-col gap-1">
-        <span class="font-headline-sm text-headline-sm text-on-surface">DRIVENTA</span>
-        <span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 DRIVENTA Aerial Logistics Pvt. Ltd. All rights reserved.</span>
+        <span class="font-headline-sm text-headline-sm text-on-surface tracking-wider">DRIVAYU</span>
+        <span class="font-body-sm text-body-sm text-primary font-medium">Autonomous Aerial Logistics • Beyond Roads. Beyond Limits.</span>
       </div>
+      <span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 DRIVAYU Aerial Logistics. All rights reserved.</span>
     </div>
   </footer>
 
@@ -1087,8 +1088,8 @@
     updateCascade(indiaStatesUTs[0]);
 
     const sbClient =
-      window.supabase && window.DRIVENTA_SUPABASE
-        ? window.supabase.createClient(window.DRIVENTA_SUPABASE.url, window.DRIVENTA_SUPABASE.publishableKey)
+      window.supabase && window.DRIVAYU_SUPABASE
+        ? window.supabase.createClient(window.DRIVAYU_SUPABASE.url, window.DRIVAYU_SUPABASE.publishableKey)
         : null;
 
     // Interactive 5-Step How It Works
@@ -1281,7 +1282,7 @@
           .insert({ full_name, email, phone, message, source_page: "index.html" });
         if (error) throw error;
 
-        status.textContent = "Thank you! Your inquiry has been saved. Our DRIVENTA operations team will contact you within 24 hours.";
+        status.textContent = "Thank you! Your inquiry has been saved. Our DRIVAYU operations team will contact you within 24 hours.";
         status.classList.add("text-tertiary");
         form.reset();
       } catch (err) {
