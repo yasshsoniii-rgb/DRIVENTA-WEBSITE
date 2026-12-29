@@ -1,4 +1,4 @@
-window.DRIVENTA_I18N = {
+window.DRIVAYU_I18N = {
   languages: [
     { code: "en", native: "English", label: "English" },
     { code: "hi", native: "हिन्दी", label: "Hindi" },
@@ -544,13 +544,13 @@ window.DRIVENTA_I18N = {
     },
   },
   getLang() {
-    const saved = localStorage.getItem("driventa_lang");
+    const saved = localStorage.getItem("drivayu_lang");
     if (saved && this.translations[saved]) return saved;
     return "en";
   },
   setLang(code) {
     if (this.translations[code]) {
-      localStorage.setItem("driventa_lang", code);
+      localStorage.setItem("drivayu_lang", code);
     }
   },
   t(key, lang = this.getLang()) {
