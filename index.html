@@ -1006,7 +1006,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js"></script>
   <script>
@@ -1074,9 +1074,9 @@
 
     function updateCascade(st) {
       const info = stateData[st] || { district: `${st.split(" ")[0]} Central`, city: `${st.split(" ")[0]} Hub`, area: "Sector 1", pin: "400001", status: "Proposed Phase 1/2 (Not Operational)" };
-      districtSelect.innerHTML = `<option>${info.district}</option>`;
-      citySelect.innerHTML = `<option>${info.city}</option>`;
-      areaSelect.innerHTML = `<option>${info.area} (${info.pin})</option>`;
+      districtSelect.replaceChildren(new Option(info.district, info.district));
+      citySelect.replaceChildren(new Option(info.city, info.city));
+      areaSelect.replaceChildren(new Option(`${info.area} (${info.pin})`, `${info.area} (${info.pin})`));
       mapPinDisplay.textContent = info.pin;
       const mapPinBottom = document.getElementById("mapPinBottom");
       if (mapPinBottom) mapPinBottom.textContent = info.pin;
@@ -1163,12 +1163,13 @@
       box.textContent = "Searching Supabase demo records...";
 
       let matched = null;
-      if (sbClient && rawQuery) {
-        const upper = rawQuery.toUpperCase();
+      const sanitized = rawQuery.replace(/[^a-zA-Z0-9\s\-]/g, "").trim();
+      if (sbClient && sanitized) {
+        const upper = sanitized.toUpperCase();
         const { data } = await sbClient
           .from("shipments")
           .select("*")
-          .or(`tracking_id.eq.${upper},customer_name.ilike.%${rawQuery}%`)
+          .or(`tracking_id.eq.${upper},customer_name.ilike.%${sanitized}%`)
           .limit(1);
         if (data && data.length > 0) {
           matched = data[0];
