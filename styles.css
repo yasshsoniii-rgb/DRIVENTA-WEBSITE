@@ -105,21 +105,21 @@ body.is-loading {
 
 @media (max-width: 767px) {
   .scroll-stage {
-    height: 360vh;
+    height: 260vh;
   }
 
   .viewport {
     align-items: flex-start;
-    padding-top: 92px;
+    padding-top: 84px;
+    background: #d7ecfc;
   }
 
   #drone-canvas {
-    width: 94vw;
-    max-width: 540px;
+    width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    box-shadow: 0 14px 36px rgba(6, 13, 24, 0.22);
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
