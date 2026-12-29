@@ -10,6 +10,7 @@
 
   const canvas = document.getElementById("drone-canvas");
   const stage = document.getElementById("scroll-stage");
+  const heroOverlay = document.getElementById("hero-overlay");
   const loaderEl = document.getElementById("loader");
   const loaderBar = document.getElementById("loader-bar");
   const loaderPercent = document.getElementById("loader-percent");
@@ -296,6 +297,9 @@
     }
 
     const progress = getScrollProgress();
+    if (heroOverlay) {
+      heroOverlay.classList.toggle("is-faded", progress > 0.04);
+    }
     targetFrameFloat = progress * (TOTAL_FRAMES - 1);
     currentFrameFloat += (targetFrameFloat - currentFrameFloat) * (isMobile ? 0.38 : 0.32);
 
