@@ -156,10 +156,38 @@
     </div>
   </header>
 
-  <!-- Scroll Animation Stage -->
+  <!-- Scroll Animation Stage + Hero Overlay -->
   <section id="scroll-stage" class="scroll-stage">
     <div class="viewport">
       <canvas id="drone-canvas"></canvas>
+      <div id="hero-overlay" class="hero-overlay absolute inset-0 z-20 flex flex-col items-center justify-end pb-10 sm:pb-14 px-4 sm:px-8 pointer-events-none bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent">
+        <div class="max-w-3xl mx-auto text-center space-y-4 pointer-events-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-outline-variant shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-tertiary pulse-dot"></span>
+            <span class="font-label-sm sm:font-label-md uppercase text-primary font-semibold tracking-wide">Concept Platform • Autonomous Aerial Logistics India</span>
+          </div>
+          <h1 class="font-headline-lg-mobile sm:font-headline-xl text-white drop-shadow-md leading-tight">
+            THE FUTURE OF URBAN DELIVERY IS IN THE AIR.
+          </h1>
+          <p class="font-body-sm sm:font-body-lg text-slate-100 max-w-2xl mx-auto drop-shadow">
+            An India-focused autonomous drone delivery concept engineered for 3–4 kg zero-emission urban corridors. Scroll to pilot the 3D flight sequence.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="#meet-driventa" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed transition-all duration-200 shadow-md flex items-center gap-2">
+              <span>Explore Concept</span>
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+            <a href="#tracking" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-white/95 text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-200 shadow-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">radar</span>
+              <span>Try Demo Tracker</span>
+            </a>
+          </div>
+          <div class="pt-2 flex items-center justify-center gap-2 text-xs text-white/85 tracking-widest uppercase">
+            <span class="material-symbols-outlined text-base animate-bounce">keyboard_double_arrow_down</span>
+            <span>Scroll to pilot drone</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -208,39 +236,39 @@
             <div class="lg:col-span-6 p-8 lg:p-12 space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md uppercase">
                 <span class="material-symbols-outlined text-base">precision_manufacturing</span>
-                <span>Flagship UAV</span>
+                <span>Concept UAV</span>
               </div>
               <h2 class="font-headline-lg text-headline-lg text-on-surface">Meet DRIVENTA</h2>
               <p class="font-body-md text-body-md text-on-surface-variant">
-                Engineered in India for high-density urban corridors, DRIVENTA combines whisper-quiet propulsion with autonomous obstacle avoidance for reliable 30-minute aerial logistics.
+                Conceptualized for India's high-density urban corridors, the DRIVENTA UAV architecture pairs low-noise propulsion with autonomous obstacle avoidance for targeted 30-minute aerial logistics.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
                   <span class="material-symbols-outlined text-primary text-2xl shrink-0">scale</span>
                   <div>
-                    <p class="font-label-lg text-label-lg text-on-surface">3–4 kg Max Payload</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Verified Lifting Capacity</p>
+                    <p class="font-label-lg text-label-lg text-on-surface">3–4 kg Target Payload</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Conceptual Lifting Estimate</p>
                   </div>
                 </div>
                 <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
                   <span class="material-symbols-outlined text-tertiary text-2xl shrink-0">timer</span>
                   <div>
-                    <p class="font-label-lg text-label-lg text-on-surface">30-Min Urban Corridor</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Point-to-Point Dispatch</p>
+                    <p class="font-label-lg text-label-lg text-on-surface">~30-Min Urban Corridor</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Conceptual Dispatch Target</p>
                   </div>
                 </div>
                 <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
                   <span class="material-symbols-outlined text-primary text-2xl shrink-0">eco</span>
                   <div>
-                    <p class="font-label-lg text-label-lg text-on-surface">0g CO₂ Propulsion</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Swappable Battery Packs</p>
+                    <p class="font-label-lg text-label-lg text-on-surface">0g Direct CO₂</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Swappable Battery Concept</p>
                   </div>
                 </div>
                 <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
                   <span class="material-symbols-outlined text-tertiary text-2xl shrink-0">verified_user</span>
                   <div>
-                    <p class="font-label-lg text-label-lg text-on-surface">DGCA-Aligned Safety</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Triple-Redundant Avionics</p>
+                    <p class="font-label-lg text-label-lg text-on-surface">DGCA-Aligned Design</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Proposed Redundant Avionics</p>
                   </div>
                 </div>
               </div>
@@ -250,17 +278,18 @@
       </div>
     </section>
 
-    <!-- 3. How It Works (5-Step Visual Journey) -->
-    <section class="py-20 bg-surface-container-low" id="how-it-works">
-      <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="font-label-md text-label-md uppercase text-primary">How It Works</span>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">
+    <!-- 3. How It Works (Interactive 5-Step Visual Journey) -->
+    <section class="py-16 sm:py-20 bg-surface-container-low" id="how-it-works">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span class="font-label-md text-label-md uppercase text-primary">How It Works • Interactive Concept</span>
+          <h2 class="font-headline-lg-mobile sm:font-headline-lg text-on-surface mt-2">
             5-Step Visual Journey to Your Doorstep
           </h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Select any stage below to inspect the conceptual autonomous workflow.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6" id="howStepsGrid">
+          <button type="button" data-step="0" class="step-card is-active text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
@@ -269,10 +298,10 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">01</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Customer Order</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Customer places an eligible order on an integrated e-commerce store.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Customer places an eligible order (≤4 kg) on a partner store.</p>
             </div>
-          </div>
-          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+          </button>
+          <button type="button" data-step="1" class="step-card text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
@@ -281,10 +310,10 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">02</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Warehouse Packing</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Order reaches the fulfillment warehouse and is securely packed for drone transit.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Order reaches the micro-hub and is sealed for aerial transit.</p>
             </div>
-          </div>
-          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+          </button>
+          <button type="button" data-step="2" class="step-card text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
@@ -293,10 +322,10 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">03</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Skyport Request</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVENTA receives an eligible delivery request and assigns an autonomous UAV.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVENTA assigns an available UAV and verifies weather &amp; corridor.</p>
             </div>
-          </div>
-          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+          </button>
+          <button type="button" data-step="3" class="step-card text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
@@ -305,10 +334,10 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">04</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Autonomous Flight</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">DRIVENTA autonomous drone takes flight along pre-approved aerial corridors.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">UAV cruises along pre-mapped low-altitude aerial corridors.</p>
             </div>
-          </div>
-          <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm hover:border-primary transition-colors relative flex flex-col justify-between">
+          </button>
+          <button type="button" data-step="4" class="step-card text-left p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center">
@@ -317,88 +346,190 @@
                 <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">05</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Doorstep Drop-off</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Customer receives the parcel safely at their doorstep via winch release.</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Controlled tether release delivers the parcel at the drop zone.</p>
             </div>
+          </button>
+        </div>
+
+        <!-- Interactive Step Detail Panel -->
+        <div class="mt-6 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4" id="stepDetailPanel">
+          <div class="space-y-1">
+            <span class="font-label-sm uppercase text-primary" id="stepDetailTag">Stage 01 • Estimated Time: ~1 min</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface" id="stepDetailTitle">Customer Order &amp; Corridor Check</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant" id="stepDetailDesc">When an eligible order (under 4 kg) is placed, the conceptual API validates the destination PIN corridor and queues a Skyport dispatch slot.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="stepPrevBtn" class="px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md hover:border-primary">Prev</button>
+            <button type="button" id="stepNextBtn" class="px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-fixed">Next Step</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Drone Fleet Dashboard -->
-    <section class="py-20 bg-surface" id="fleet-dashboard">
-      <div class="max-w-7xl mx-auto px-8">
+    <!-- 5. Drone Fleet Dashboard (Simulated Demo Data) -->
+    <section class="py-16 sm:py-20 bg-surface" id="fleet-dashboard">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <span class="font-label-md text-label-md uppercase text-primary">Live Operations</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Drone Fleet Dashboard</h2>
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-label-sm uppercase font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>DEMO DATA • Simulated Telemetry</span>
+            </div>
+            <h2 class="font-headline-lg-mobile sm:font-headline-lg text-on-surface">Drone Fleet Dashboard</h2>
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
-            Real-time telemetry and network metrics across active Indian skyports and autonomous corridors.
+            Simulated concept telemetry and projected network metrics across proposed Indian skyports. All figures below are illustrative demo data.
           </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
             <div class="flex items-center justify-between text-on-surface-variant">
-              <span class="font-label-sm text-label-sm uppercase">Total Delivery Requests</span>
+              <span class="font-label-sm text-label-sm uppercase">Simulated Requests</span>
               <span class="material-symbols-outlined text-primary">inventory</span>
             </div>
             <p class="font-headline-lg text-headline-lg text-on-surface">1,482</p>
-            <p class="font-body-sm text-body-sm text-tertiary">+18% vs yesterday</p>
+            <p class="font-body-sm text-body-sm text-tertiary">Demo metric (+18% projected)</p>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
             <div class="flex items-center justify-between text-on-surface-variant">
-              <span class="font-label-sm text-label-sm uppercase">Available Drones</span>
+              <span class="font-label-sm text-label-sm uppercase">Simulated Fleet Ready</span>
               <span class="material-symbols-outlined text-tertiary">flight</span>
             </div>
             <p class="font-headline-lg text-headline-lg text-tertiary">342</p>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Ready for immediate dispatch</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Demo UAV pool</p>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
             <div class="flex items-center justify-between text-on-surface-variant">
-              <span class="font-label-sm text-label-sm uppercase">Completed Deliveries</span>
+              <span class="font-label-sm text-label-sm uppercase">Completed (Demo)</span>
               <span class="material-symbols-outlined text-primary">check_circle</span>
             </div>
             <p class="font-headline-lg text-headline-lg text-on-surface">1,290</p>
-            <p class="font-body-sm text-body-sm text-tertiary">99.4% success rate</p>
+            <p class="font-body-sm text-body-sm text-tertiary">99.4% target reliability</p>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-2">
             <div class="flex items-center justify-between text-on-surface-variant">
-              <span class="font-label-sm text-label-sm uppercase">Pending Deliveries</span>
+              <span class="font-label-sm text-label-sm uppercase">In-Queue (Demo)</span>
               <span class="material-symbols-outlined text-primary">pending_actions</span>
             </div>
             <p class="font-headline-lg text-headline-lg text-on-surface">192</p>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">En route / queued</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Simulated active sorties</p>
           </div>
         </div>
+
+        <!-- Professional Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          <div class="lg:col-span-7 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Hourly Dispatch Volume</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm">DEMO DATA</span>
+            </div>
+            <div class="grid grid-cols-6 gap-3 items-end h-44 pt-4 border-b border-outline-variant/60 pb-2">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-on-surface-variant">140</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary/40 hover:bg-primary transition-colors" style="height: 38%;"></div>
+                <span class="text-xs text-on-surface-variant">09:00</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-on-surface-variant">230</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary/60 hover:bg-primary transition-colors" style="height: 62%;"></div>
+                <span class="text-xs text-on-surface-variant">11:00</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-on-surface-variant">310</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary/85 hover:bg-primary transition-colors" style="height: 84%;"></div>
+                <span class="text-xs text-on-surface-variant">13:00</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-on-surface-variant">275</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary/70 hover:bg-primary transition-colors" style="height: 74%;"></div>
+                <span class="text-xs text-on-surface-variant">15:00</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-primary">365</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary hover:bg-primary-fixed transition-colors" style="height: 96%;"></div>
+                <span class="text-xs font-semibold text-primary">17:00</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="text-xs font-semibold text-on-surface-variant">162</span>
+                <div class="w-full max-w-[40px] rounded-t-lg bg-primary/50 hover:bg-primary transition-colors" style="height: 44%;"></div>
+                <span class="text-xs text-on-surface-variant">19:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Fleet Status Breakdown</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm">DEMO DATA</span>
+            </div>
+            <div class="flex items-center gap-6 pt-2">
+              <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0" aria-label="Simulated Fleet Readiness Chart">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#e0f2fe" stroke-width="14"></circle>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#006194" stroke-width="14" stroke-dasharray="205 289" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#0284c7" stroke-width="14" stroke-dasharray="55 289" stroke-dashoffset="-205" transform="rotate(-90 60 60)"></circle>
+                <text x="60" y="64" text-anchor="middle" class="fill-on-surface font-bold text-lg">342</text>
+              </svg>
+              <div class="space-y-2.5 flex-1 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Ready at Skyport</span>
+                  <span class="font-semibold text-on-surface">71%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Active Sortie</span>
+                  <span class="font-semibold text-on-surface">19%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-sky-200"></span>Charging / Check</span>
+                  <span class="font-semibold text-on-surface">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Active Drone Assignment Status Table -->
         <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
-          <h3 class="font-headline-sm text-headline-sm text-on-surface">Active Drone Assignment Status</h3>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Simulated Drone Assignment Status</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-label-sm font-semibold">DEMO DATA</span>
+            </div>
+            <div class="flex flex-wrap gap-2" id="fleetFilterGroup">
+              <button type="button" data-fleet-filter="all" class="fleet-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold">All</button>
+              <button type="button" data-fleet-filter="In Flight" class="fleet-filter-btn px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold hover:text-primary">In Flight</button>
+              <button type="button" data-fleet-filter="En Route" class="fleet-filter-btn px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold hover:text-primary">En Route</button>
+              <button type="button" data-fleet-filter="Dispatched" class="fleet-filter-btn px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold hover:text-primary">Dispatched</button>
+            </div>
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-outline-variant text-on-surface-variant font-label-md text-label-md">
                   <th class="py-3 px-4">Tracking ID</th>
-                  <th class="py-3 px-4">Corridor</th>
-                  <th class="py-3 px-4">Payload</th>
-                  <th class="py-3 px-4">Battery</th>
+                  <th class="py-3 px-4">Corridor (Demo)</th>
+                  <th class="py-3 px-4">Est. Payload</th>
+                  <th class="py-3 px-4">Simulated Battery</th>
                   <th class="py-3 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody class="font-body-sm text-body-sm text-on-surface">
-                <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low">
+              <tbody class="font-body-sm text-body-sm text-on-surface" id="fleetTableBody">
+                <tr data-status="In Flight" class="border-b border-outline-variant/50 hover:bg-surface-container-low">
                   <td class="py-3 px-4 font-semibold text-primary">DRV-IND-101</td>
                   <td class="py-3 px-4">Indore (Vijay Nagar)</td>
                   <td class="py-3 px-4">2.4 kg</td>
                   <td class="py-3 px-4">88%</td>
                   <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm">In Flight</span></td>
                 </tr>
-                <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low">
+                <tr data-status="En Route" class="border-b border-outline-variant/50 hover:bg-surface-container-low">
                   <td class="py-3 px-4 font-semibold text-primary">DRV-BOM-204</td>
                   <td class="py-3 px-4">Mumbai (BKC Hub)</td>
                   <td class="py-3 px-4">3.8 kg</td>
                   <td class="py-3 px-4">74%</td>
                   <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm">En Route</span></td>
                 </tr>
-                <tr class="hover:bg-surface-container-low">
+                <tr data-status="Dispatched" class="hover:bg-surface-container-low">
                   <td class="py-3 px-4 font-semibold text-primary">DRV-DEL-312</td>
                   <td class="py-3 px-4">New Delhi (Connaught)</td>
                   <td class="py-3 px-4">1.2 kg</td>
@@ -412,62 +543,74 @@
       </div>
     </section>
 
-    <!-- Our Services (INR Pricing) -->
-    <section class="py-20 bg-surface-container-low" id="services">
-      <div class="max-w-7xl mx-auto px-8">
+    <!-- Our Services (Conceptual INR Pricing Estimates) -->
+    <section class="py-16 sm:py-20 bg-surface-container-low" id="services">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span class="font-label-md text-label-md uppercase text-primary">Our Services</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">
-              Transparent Aerial Delivery Plans
+            <span class="font-label-md text-label-md uppercase text-primary">Our Services • Conceptual Estimates</span>
+            <h2 class="font-headline-lg-mobile sm:font-headline-lg text-on-surface mt-2">
+              Proposed Aerial Delivery Plans
             </h2>
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
-            Flat-rate Indian Rupee (₹) pricing with no surge fees. 3–4 kg maximum payload capacity.
+            Conceptual flat-rate Indian Rupee (₹) estimates for 3–4 kg payload corridors. Final commercial pricing will be announced upon regulatory launch.
           </p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
             <div class="space-y-3">
-              <span class="material-symbols-outlined text-primary text-3xl">package_2</span>
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-3xl">package_2</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-primary text-[11px] font-semibold">Conceptual Estimate</span>
+              </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface">Express Parcel Delivery</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Point-to-point urban parcel dispatch within 30 minutes (up to 4 kg max).</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Point-to-point urban parcel dispatch targeted within ~30 minutes (up to 4 kg max).</p>
             </div>
             <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
-              <span class="font-headline-md text-headline-md text-primary">₹149</span>
+              <span class="font-headline-md text-headline-md text-primary">~₹149</span>
               <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">3–4 kg Max</span>
             </div>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-tertiary transition-colors">
             <div class="space-y-3">
-              <span class="material-symbols-outlined text-tertiary text-3xl">medical_services</span>
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-tertiary text-3xl">medical_services</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary text-[11px] font-semibold">Conceptual Estimate</span>
+              </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface">Medical &amp; Emergency Supplies</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Temperature-controlled blood, vaccines, and critical diagnostics (up to 4 kg).</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Insulated transport concept for diagnostics, vaccines, and urgent kits (up to 4 kg).</p>
             </div>
             <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
-              <span class="font-headline-md text-headline-md text-tertiary">₹199</span>
+              <span class="font-headline-md text-headline-md text-tertiary">~₹199</span>
               <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Priority Air</span>
             </div>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
             <div class="space-y-3">
-              <span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-primary text-[11px] font-semibold">Conceptual Estimate</span>
+              </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface">E-Commerce &amp; Local Business</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">High-frequency D2C and hyperlocal retail fulfillment (up to 3–4 kg).</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">High-frequency D2C and hyperlocal retail fulfillment concept (up to 3–4 kg).</p>
             </div>
             <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
-              <span class="font-headline-md text-headline-md text-primary">₹99</span>
+              <span class="font-headline-md text-headline-md text-primary">~₹99</span>
               <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Per Order</span>
             </div>
           </div>
           <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm flex flex-col justify-between space-y-6 hover:border-primary transition-colors">
             <div class="space-y-3">
-              <span class="material-symbols-outlined text-primary text-3xl">description</span>
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-primary text-[11px] font-semibold">Conceptual Estimate</span>
+              </div>
               <h3 class="font-headline-sm text-headline-sm text-on-surface">Document &amp; Urgent Courier</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">Tamper-proof sealed envelopes for legal and corporate transit (up to 3 kg).</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Tamper-evident sealed envelope concept for legal and corporate transit (up to 3 kg).</p>
             </div>
             <div class="pt-4 border-t border-outline-variant flex items-baseline justify-between">
-              <span class="font-headline-md text-headline-md text-primary">₹79</span>
+              <span class="font-headline-md text-headline-md text-primary">~₹79</span>
               <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Lightweight</span>
             </div>
           </div>
@@ -475,13 +618,15 @@
       </div>
     </section>
 
-    <!-- Delivery Tracking & Address Management System -->
-    <section class="py-20 bg-surface" id="tracking">
-      <div class="max-w-7xl mx-auto px-8">
+    <!-- Delivery Tracking & Address Management System (Demo + Supabase) -->
+    <section class="py-16 sm:py-20 bg-surface" id="tracking">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
-          <div>
-            <span class="font-label-md text-label-md uppercase text-tertiary">Live Telemetry &amp; Address System</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-label-sm uppercase font-semibold">
+              <span>DEMO DATA • Interactive Concept Simulator</span>
+            </div>
+            <h2 class="font-headline-lg-mobile sm:font-headline-lg text-on-surface">
               Delivery Tracking &amp; India-Wide PIN Lookup
             </h2>
           </div>
@@ -493,34 +638,44 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div class="lg:col-span-7 space-y-6">
             <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface">Track Shipment</h3>
-                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Demo IDs: DRV-IND-101, DRV-BOM-204</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Track Demo Shipment</h3>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs text-on-surface-variant mr-1">Quick Demo:</span>
+                  <button type="button" data-demo-id="DRV-IND-101" class="demo-chip px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-colors">DRV-IND-101</button>
+                  <button type="button" data-demo-id="DRV-BOM-204" class="demo-chip px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-colors">DRV-BOM-204</button>
+                  <button type="button" data-demo-id="DRV-DEL-312" class="demo-chip px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-colors">DRV-DEL-312</button>
+                </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="trackingIdInput" placeholder="Enter Tracking ID (e.g. DRV-IND-101)" type="text" />
+                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="trackingIdInput" placeholder="Enter Tracking ID or Name (e.g. DRV-IND-101)" type="text" />
                 <button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed hover:shadow-sm transition-all duration-200 active:scale-95" id="trackBtn" type="button">Track</button>
               </div>
               <div class="hidden p-4 rounded-lg bg-surface-container-high border border-outline-variant text-body-sm font-body-sm text-on-surface" id="trackingResultBox"></div>
               <div class="pt-4 border-t border-outline-variant space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="font-label-md text-label-md uppercase text-on-surface-variant">Parcel Status Timeline (Demo Data)</span>
-                  <span class="font-label-sm text-label-sm text-primary">Est. Arrival: 10:58 AM</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label-md text-label-md uppercase text-on-surface-variant">Simulated Status Timeline (DEMO DATA)</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-sim-stage="0" class="sim-stage-btn px-2 py-1 rounded bg-surface-container-low text-xs font-medium hover:text-primary">Dispatched</button>
+                    <button type="button" data-sim-stage="1" class="sim-stage-btn px-2 py-1 rounded bg-surface-container-low text-xs font-medium hover:text-primary">Airborne</button>
+                    <button type="button" data-sim-stage="2" class="sim-stage-btn px-2 py-1 rounded bg-primary text-white text-xs font-medium">En Route</button>
+                    <button type="button" data-sim-stage="3" class="sim-stage-btn px-2 py-1 rounded bg-surface-container-low text-xs font-medium hover:text-primary">Drop-Off</button>
+                  </div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left" id="timelineGrid">
+                  <div data-tl="0" class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
                     <p class="font-label-sm text-label-sm text-primary">1. Dispatched</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:35 AM</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:35 AM (Demo)</p>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
+                  <div data-tl="1" class="p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30">
                     <p class="font-label-sm text-label-sm text-primary">2. Airborne</p>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:38 AM</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">10:38 AM (Demo)</p>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-primary/10 border border-primary">
+                  <div data-tl="2" class="p-2.5 rounded-lg bg-primary/10 border border-primary">
                     <p class="font-label-sm text-label-sm text-primary font-semibold">3. En Route</p>
                     <p class="font-body-sm text-body-sm text-on-surface">6.8 km • 115 m</p>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant opacity-70">
+                  <div data-tl="3" class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant opacity-70">
                     <p class="font-label-sm text-label-sm text-on-surface-variant">4. Drop-Off</p>
                     <p class="font-body-sm text-body-sm text-on-surface-variant">ETA 10:58 AM</p>
                   </div>
@@ -530,11 +685,14 @@
 
             <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface">India-Wide Address &amp; PIN Availability</h3>
-                <span class="px-3 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-md text-label-md uppercase inline-flex items-center gap-1.5" id="availabilityBadge">Available Now</span>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">PIN Coverage Checker (Concept Demo)</h3>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-label-sm uppercase font-semibold inline-flex items-center gap-1.5" id="availabilityBadge">Demo Corridor Active (Not Live)</span>
               </div>
+              <p class="text-xs text-on-surface-variant">
+                Note: Coverage results show <strong>simulated Phase 1/2 concept zones</strong> only. Commercial drone flights are not yet operational.
+              </p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="pinSearchInput" maxlength="6" placeholder="6-Digit Indian PIN (e.g. 452001)" type="text" />
+                <input class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-0" id="pinSearchInput" maxlength="6" placeholder="6-Digit Indian PIN (e.g. 452010)" type="text" />
                 <button class="px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline text-primary font-label-lg text-label-lg hover:border-primary hover:bg-primary hover:text-on-primary transition-colors" id="pinCheckBtn" type="button">Check PIN</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -562,12 +720,12 @@
             <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-5">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Live Flight Telemetry (Demo)</span>
+                  <span class="font-label-sm text-label-sm uppercase text-amber-700 font-semibold">Simulated Telemetry (DEMO DATA)</span>
                   <h3 class="font-headline-sm text-headline-sm text-on-surface" id="telemetryDroneId">UAV-DRV-04 • Indore Corridor</h3>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md uppercase inline-flex items-center gap-1.5">
+                <span id="telemetryStatusPill" class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md uppercase inline-flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
-                  In Flight
+                  In Flight (Demo)
                 </span>
               </div>
               <div class="grid grid-cols-3 gap-4">
@@ -587,18 +745,18 @@
             </div>
             <div class="p-6 rounded-xl bg-surface-container border border-outline-variant shadow-sm space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface">Route Coverage Map</h3>
-                <span class="font-label-sm text-label-sm text-tertiary">Active Corridor (Demo)</span>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Simulated Route Map</h3>
+                <span class="font-label-sm text-label-sm text-amber-700 font-semibold">DEMO DATA (Not Live GPS)</span>
               </div>
               <div class="relative h-56 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex items-center justify-center p-4">
                 <div class="absolute inset-0 bg-sky-100 flex flex-col items-center justify-center text-center p-4">
                   <span class="material-symbols-outlined text-primary text-4xl mb-2">map</span>
-                  <p class="font-headline-sm text-headline-sm text-on-surface">Live GPS Drone Delivery Route Map</p>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant">Secure corridor connection active for PIN <strong class="text-primary" id="mapPinDisplay">452010</strong></p>
+                  <p class="font-headline-sm text-headline-sm text-on-surface">Simulated Drone Corridor Preview</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Demo coordinates for PIN <strong class="text-primary" id="mapPinDisplay">452010</strong> • <span id="mapCoordsDisplay">22.7533° N, 75.8937° E</span></p>
                 </div>
                 <div class="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-white/90 backdrop-blur-sm border border-outline-variant flex items-center justify-between z-10">
-                  <span class="font-body-sm text-body-sm text-on-surface">Selected PIN: <strong class="text-primary">452010</strong></span>
-                  <span class="font-label-sm text-label-sm text-tertiary">14.2 km Aerial Path</span>
+                  <span class="font-body-sm text-body-sm text-on-surface">Demo PIN: <strong class="text-primary" id="mapPinBottom">452010</strong></span>
+                  <span class="font-label-sm text-label-sm text-tertiary" id="mapDistanceDisplay">6.8 km Aerial Path (Demo)</span>
                 </div>
               </div>
             </div>
@@ -915,51 +1073,176 @@
     });
 
     function updateCascade(st) {
-      const info = stateData[st] || { district: `${st.split(" ")[0]} Central`, city: `${st.split(" ")[0]} Hub`, area: "Sector 1", pin: "400001", status: "Coming Soon" };
+      const info = stateData[st] || { district: `${st.split(" ")[0]} Central`, city: `${st.split(" ")[0]} Hub`, area: "Sector 1", pin: "400001", status: "Proposed Phase 1/2 (Not Operational)" };
       districtSelect.innerHTML = `<option>${info.district}</option>`;
       citySelect.innerHTML = `<option>${info.city}</option>`;
       areaSelect.innerHTML = `<option>${info.area} (${info.pin})</option>`;
       mapPinDisplay.textContent = info.pin;
-      availabilityBadge.textContent = info.status;
+      const mapPinBottom = document.getElementById("mapPinBottom");
+      if (mapPinBottom) mapPinBottom.textContent = info.pin;
+      availabilityBadge.textContent = info.status === "Available Now" ? "Demo Corridor Active (Not Live)" : info.status;
     }
 
     stateSelect.addEventListener("change", (e) => updateCascade(e.target.value));
     updateCascade(indiaStatesUTs[0]);
 
-    document.getElementById("trackBtn").addEventListener("click", () => {
-      const id = document.getElementById("trackingIdInput").value.trim().toUpperCase();
-      const box = document.getElementById("trackingResultBox");
-      box.classList.remove("hidden");
-      box.textContent = "";
+    const sbClient =
+      window.supabase && window.DRIVENTA_SUPABASE
+        ? window.supabase.createClient(window.DRIVENTA_SUPABASE.url, window.DRIVENTA_SUPABASE.publishableKey)
+        : null;
 
-      const strong = document.createElement("strong");
-      if (id === "DRV-IND-101" || id === "DRV-BOM-204") {
-        strong.className = "text-primary";
-        strong.textContent = id;
-        const statusSpan = document.createElement("span");
-        statusSpan.className = "text-tertiary";
-        statusSpan.textContent = "In Flight";
-        box.append(strong, " — Status: ", statusSpan, " • Altitude: 115m • ETA: 12 mins (Demo Data)");
-      } else {
-        strong.textContent = id || "empty ID";
-        const d1 = document.createElement("span");
-        d1.className = "text-primary";
-        d1.textContent = "DRV-IND-101";
-        const d2 = document.createElement("span");
-        d2.className = "text-primary";
-        d2.textContent = "DRV-BOM-204";
-        box.append("No active flight found for ", strong, ". Try demo IDs: ", d1, " or ", d2, ".");
-      }
+    // Interactive 5-Step How It Works
+    const stepDetails = [
+      { tag: "Stage 01 • Estimated Time: ~1 min (Concept)", title: "Customer Order & Corridor Check", desc: "When an eligible order (under 4 kg) is placed, the conceptual API validates the destination PIN corridor and queues a Skyport dispatch slot." },
+      { tag: "Stage 02 • Estimated Time: ~3 mins (Concept)", title: "Micro-Hub Packing & Weight Lock", desc: "Fulfillment staff seal the parcel inside a tamper-evident pod and verify the 3–4 kg payload balance before automated bay loading." },
+      { tag: "Stage 03 • Estimated Time: ~2 mins (Concept)", title: "Skyport Dispatch & Weather Check", desc: "The Skyport scheduler assigns an available UAV, runs pre-flight battery diagnostics, and checks wind/rainfall thresholds." },
+      { tag: "Stage 04 • Estimated Time: ~18 mins (Concept)", title: "Autonomous Low-Altitude Cruise", desc: "The UAV follows pre-mapped urban corridors with triple-redundant navigation and obstacle sensing." },
+      { tag: "Stage 05 • Estimated Time: ~2 mins (Concept)", title: "Controlled Tether Drop-Off", desc: "Upon arrival over the verified drop zone, a controlled winch lowers the parcel safely without requiring a landing pad." }
+    ];
+    let activeStepIdx = 0;
+    const stepCards = document.querySelectorAll(".step-card");
+    function setHowStep(idx) {
+      activeStepIdx = (idx + stepDetails.length) % stepDetails.length;
+      stepCards.forEach((c, i) => c.classList.toggle("is-active", i === activeStepIdx));
+      const d = stepDetails[activeStepIdx];
+      document.getElementById("stepDetailTag").textContent = d.tag;
+      document.getElementById("stepDetailTitle").textContent = d.title;
+      document.getElementById("stepDetailDesc").textContent = d.desc;
+    }
+    stepCards.forEach((btn) => btn.addEventListener("click", () => setHowStep(Number(btn.dataset.step))));
+    document.getElementById("stepPrevBtn").addEventListener("click", () => setHowStep(activeStepIdx - 1));
+    document.getElementById("stepNextBtn").addEventListener("click", () => setHowStep(activeStepIdx + 1));
+
+    // Fleet Dashboard Status Filter
+    document.querySelectorAll(".fleet-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.fleetFilter;
+        document.querySelectorAll(".fleet-filter-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "fleet-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold"
+            : "fleet-filter-btn px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold hover:text-primary";
+        });
+        document.querySelectorAll("#fleetTableBody tr").forEach((row) => {
+          row.style.display = filter === "all" || row.dataset.status === filter ? "" : "none";
+        });
+      });
     });
 
-    document.getElementById("pinCheckBtn").addEventListener("click", () => {
+    // Interactive Timeline Stage Simulator
+    const simStageLabels = ["Dispatched (Demo)", "Airborne (Demo)", "En Route (Demo)", "Delivered (Demo)"];
+    function setSimStage(stageIdx) {
+      document.querySelectorAll(".sim-stage-btn").forEach((b, i) => {
+        b.className = i === stageIdx
+          ? "sim-stage-btn px-2 py-1 rounded bg-primary text-white text-xs font-medium"
+          : "sim-stage-btn px-2 py-1 rounded bg-surface-container-low text-xs font-medium hover:text-primary";
+      });
+      document.querySelectorAll("#timelineGrid [data-tl]").forEach((card, i) => {
+        if (i === stageIdx) {
+          card.className = "p-2.5 rounded-lg bg-primary/10 border border-primary";
+        } else if (i < stageIdx) {
+          card.className = "p-2.5 rounded-lg bg-surface-container-lowest border border-primary/30";
+        } else {
+          card.className = "p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant opacity-70";
+        }
+      });
+      const pill = document.getElementById("telemetryStatusPill");
+      if (pill) {
+        pill.lastChild.textContent = ` ${simStageLabels[stageIdx]}`;
+      }
+    }
+    document.querySelectorAll(".sim-stage-btn").forEach((b) => {
+      b.addEventListener("click", () => setSimStage(Number(b.dataset.simStage)));
+    });
+
+    // Demo Shipment Tracking + Supabase Lookup & Logging
+    async function runTrackLookup() {
+      const rawQuery = document.getElementById("trackingIdInput").value.trim();
+      const box = document.getElementById("trackingResultBox");
+      box.classList.remove("hidden");
+      box.textContent = "Searching Supabase demo records...";
+
+      let matched = null;
+      if (sbClient && rawQuery) {
+        const upper = rawQuery.toUpperCase();
+        const { data } = await sbClient
+          .from("shipments")
+          .select("*")
+          .or(`tracking_id.eq.${upper},customer_name.ilike.%${rawQuery}%`)
+          .limit(1);
+        if (data && data.length > 0) {
+          matched = data[0];
+        }
+        await sbClient.from("tracking_logs").insert({
+          search_query: rawQuery,
+          matched_tracking_id: matched ? matched.tracking_id : null,
+          pin_code: matched ? matched.pin_code : null,
+          event_type: "track_lookup",
+        });
+      }
+
+      box.textContent = "";
+      const strong = document.createElement("strong");
+      if (matched) {
+        strong.className = "text-primary";
+        strong.textContent = `${matched.tracking_id} (${matched.customer_name || "Demo"})`;
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "text-tertiary font-semibold";
+        statusSpan.textContent = matched.status;
+        box.append(
+          strong,
+          " — ",
+          statusSpan,
+          ` • ${matched.corridor} • Est. Alt: ${matched.altitude_m}m • Est. ETA: ${matched.eta_mins} mins (DEMO DATA)`
+        );
+
+        document.getElementById("telemetryDroneId").textContent = `${matched.drone_id} • ${matched.corridor}`;
+        document.getElementById("telemetryBattery").textContent = `${matched.battery_pct}%`;
+        document.getElementById("telemetryAlt").textContent = `${matched.altitude_m} m`;
+        document.getElementById("telemetryEta").textContent = `${matched.eta_mins} min`;
+        document.getElementById("mapPinDisplay").textContent = matched.pin_code;
+        const mapPinBottom = document.getElementById("mapPinBottom");
+        if (mapPinBottom) mapPinBottom.textContent = matched.pin_code;
+        document.getElementById("mapCoordsDisplay").textContent = `${Number(matched.latitude).toFixed(4)}° N, ${Number(matched.longitude).toFixed(4)}° E`;
+        document.getElementById("mapDistanceDisplay").textContent = `${matched.distance_km} km Aerial Path (Demo)`;
+      } else {
+        strong.textContent = rawQuery || "empty query";
+        const d1 = document.createElement("span");
+        d1.className = "text-primary font-semibold";
+        d1.textContent = "DRV-IND-101";
+        const d2 = document.createElement("span");
+        d2.className = "text-primary font-semibold";
+        d2.textContent = "DRV-BOM-204";
+        box.append("Query logged to Supabase. No demo shipment matched ", strong, ". Try ", d1, " or ", d2, ".");
+      }
+    }
+
+    document.getElementById("trackBtn").addEventListener("click", runTrackLookup);
+    document.querySelectorAll(".demo-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("trackingIdInput").value = chip.dataset.demoId;
+        runTrackLookup();
+      });
+    });
+
+    document.getElementById("pinCheckBtn").addEventListener("click", async () => {
       const pin = document.getElementById("pinSearchInput").value.trim();
       if (/^\d{6}$/.test(pin)) {
         mapPinDisplay.textContent = pin;
-        availabilityBadge.textContent =
-          pin.startsWith("45") || pin.startsWith("40") || pin.startsWith("11") || pin.startsWith("56")
-            ? "Available Now"
-            : "Coming Soon";
+        const mapPinBottom = document.getElementById("mapPinBottom");
+        if (mapPinBottom) mapPinBottom.textContent = pin;
+        const isDemoZone = pin.startsWith("45") || pin.startsWith("40") || pin.startsWith("11") || pin.startsWith("56");
+        availabilityBadge.textContent = isDemoZone
+          ? "Demo Corridor Active (Not Live)"
+          : "Proposed Phase 1/2 (Not Operational)";
+        if (sbClient) {
+          await sbClient.from("tracking_logs").insert({
+            search_query: pin,
+            pin_code: pin,
+            state_name: stateSelect.value,
+            event_type: "pin_check",
+          });
+        }
       }
     });
 
@@ -976,11 +1259,6 @@
       fb.textContent = `Updated ${ct}, ${st} (PIN ${pin}) → ${status}`;
       fb.classList.remove("hidden");
     });
-
-    const sbClient =
-      window.supabase && window.DRIVENTA_SUPABASE
-        ? window.supabase.createClient(window.DRIVENTA_SUPABASE.url, window.DRIVENTA_SUPABASE.publishableKey)
-        : null;
 
     document.getElementById("contactForm").addEventListener("submit", async (e) => {
       e.preventDefault();
