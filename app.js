@@ -247,14 +247,16 @@
     lastViewW = vw;
     lastViewH = vh;
 
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(1, Math.round(rect.width || vw));
+    const cssH = Math.max(1, Math.round(rect.height || vh));
+
     const maxDpr = isMobile ? 1.5 : 2.5;
     const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    const w = Math.floor(vw * dpr);
-    const h = Math.floor(vh * dpr);
+    const w = Math.floor(cssW * dpr);
+    const h = Math.floor(cssH * dpr);
     canvas.width = w;
     canvas.height = h;
-    canvas.style.width = `${vw}px`;
-    canvas.style.height = `${vh}px`;
     renderer.resize(w, h);
     renderer.render(currentFrameFloat, true);
   }
