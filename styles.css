@@ -146,3 +146,35 @@ body.is-loading {
 .faq-item.active .faq-icon {
   transform: rotate(180deg);
 }
+
+/* Smooth anchor offset for fixed header */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Hero overlay inside sticky drone stage */
+.hero-overlay {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  will-change: opacity, transform;
+}
+
+.hero-overlay.is-faded {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+
+/* Interactive step card highlight */
+.step-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+}
+
+.step-card.is-active {
+  border-color: #006194;
+  box-shadow: 0 12px 28px rgba(0, 97, 148, 0.14);
+}
