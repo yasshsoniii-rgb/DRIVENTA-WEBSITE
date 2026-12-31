@@ -1,7 +1,7 @@
 (() => {
-  const { url, publishableKey } = window.DRIVAYU_SUPABASE;
+  const { url, publishableKey } = window.DRIVENTA_SUPABASE;
   const sb = window.supabase.createClient(url, publishableKey);
-  const i18n = window.DRIVAYU_I18N;
+  const i18n = window.DRIVENTA_I18N;
 
   const langBar = document.getElementById("lang-bar");
   const prefLangSelect = document.getElementById("pref-lang");
