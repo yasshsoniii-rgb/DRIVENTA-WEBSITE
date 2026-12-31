@@ -198,3 +198,13 @@ section[id] {
   border-color: #006194;
   box-shadow: 0 12px 28px rgba(0, 97, 148, 0.14);
 }
+
+/* Cross-browser hidden scrollbar utility */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
