@@ -24,10 +24,22 @@
 
   const images = new Array(TOTAL_FRAMES);
   let loadedCount = 0;
+  let keyframeLoadedCount = 0;
   let displayedPercent = 0;
   let isReady = false;
   const loadStartTime = performance.now();
-  const MIN_LOADER_MS = 1600;
+  const MIN_LOADER_MS = isMobile ? 850 : 1100;
+  const KEYFRAME_STRIDE = isMobile ? 5 : 3;
+  const KEYFRAME_INDICES = [];
+  const REMAINING_INDICES = [];
+  for (let idx = 0; idx < TOTAL_FRAMES; idx++) {
+    if (idx === 0 || idx === TOTAL_FRAMES - 1 || idx % KEYFRAME_STRIDE === 0) {
+      KEYFRAME_INDICES.push(idx);
+    } else {
+      REMAINING_INDICES.push(idx);
+    }
+  }
+  const INITIAL_TARGET_COUNT = KEYFRAME_INDICES.length;
 
   let targetFrameFloat = 0;
   let currentFrameFloat = 0;
@@ -270,8 +282,8 @@
 
   function tick() {
     if (!isReady) {
-      const actualPercent = (loadedCount / TOTAL_FRAMES) * 100;
-      const maxStep = 2.5;
+      const actualPercent = Math.min(100, (keyframeLoadedCount / INITIAL_TARGET_COUNT) * 100);
+      const maxStep = isMobile ? 4.2 : 3.5;
       if (displayedPercent < actualPercent) {
         displayedPercent = Math.min(actualPercent, displayedPercent + maxStep);
       }
@@ -281,7 +293,7 @@
       loaderPercent.textContent = `${shown}%`;
 
       const elapsed = performance.now() - loadStartTime;
-      if (loadedCount >= TOTAL_FRAMES && shown >= 100 && elapsed >= MIN_LOADER_MS) {
+      if (keyframeLoadedCount >= INITIAL_TARGET_COUNT && shown >= 100 && elapsed >= MIN_LOADER_MS) {
         window.scrollTo(0, 0);
         targetFrameFloat = 0;
         currentFrameFloat = 0;
@@ -290,6 +302,7 @@
         document.body.classList.remove("is-loading");
         loaderEl.classList.add("is-hidden");
         renderer.render(0, true);
+        preloadRemainingFrames();
       } else {
         renderer.render(0);
       }
@@ -313,35 +326,59 @@
     requestAnimationFrame(tick);
   }
 
-  // Batched preloading so Android network stack doesn't choke on 219 simultaneous requests
+  // Progressive keyframe preloading for fast mobile startup, followed by background lazy-loading
+  function loadFrameIndex(i, isKeyframe, onDone) {
+    if (images[i]) {
+      onDone();
+      return;
+    }
+    const img = new Image();
+    img.decoding = "async";
+    img.src = FRAME_PATH(i + 1);
+    images[i] = img;
+
+    const done = () => {
+      loadedCount++;
+      if (isKeyframe) keyframeLoadedCount++;
+      if (i === 0 && img.naturalWidth > 0) {
+        imgAspect = img.naturalWidth / img.naturalHeight;
+        resizeCanvas(true);
+        renderer.render(0, true);
+      }
+      onDone();
+    };
+
+    img.onload = done;
+    img.onerror = done;
+  }
+
   function preloadFrames() {
-    const concurrency = isMobile ? 10 : 24;
-    let nextIndex = 0;
+    const concurrency = isMobile ? 8 : 16;
+    let ptr = 0;
 
-    function loadNext() {
-      if (nextIndex >= TOTAL_FRAMES) return;
-      const i = nextIndex++;
-      const img = new Image();
-      img.decoding = "async";
-      img.src = FRAME_PATH(i + 1);
-      images[i] = img;
-
-      const done = () => {
-        loadedCount++;
-        if (i === 0 && img.naturalWidth > 0) {
-          imgAspect = img.naturalWidth / img.naturalHeight;
-          resizeCanvas(true);
-          renderer.render(0, true);
-        }
-        loadNext();
-      };
-
-      img.onload = done;
-      img.onerror = done;
+    function nextKeyframe() {
+      if (ptr >= KEYFRAME_INDICES.length) return;
+      const idx = KEYFRAME_INDICES[ptr++];
+      loadFrameIndex(idx, true, nextKeyframe);
     }
 
     for (let c = 0; c < concurrency; c++) {
-      loadNext();
+      nextKeyframe();
+    }
+  }
+
+  function preloadRemainingFrames() {
+    const concurrency = isMobile ? 4 : 10;
+    let ptr = 0;
+
+    function nextRest() {
+      if (ptr >= REMAINING_INDICES.length) return;
+      const idx = REMAINING_INDICES[ptr++];
+      loadFrameIndex(idx, false, nextRest);
+    }
+
+    for (let c = 0; c < concurrency; c++) {
+      nextRest();
     }
   }
 
